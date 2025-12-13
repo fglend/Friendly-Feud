@@ -74,7 +74,7 @@ export default function Home() {
   }
 
   function startWsConnection() {
-    ws.current = new WebSocket(`wss://${window.location.host}/api/ws`);
+    ws.current = new WebSocket(`ws://localhost:8080/api/ws`);
     ws.current.onopen = function () {
       console.debug("game connected to server", ws.current);
       if (ws.current) {

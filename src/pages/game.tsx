@@ -35,7 +35,7 @@ export default function GamePage() {
   }, [game?.is_final_round, game?.is_final_second, game?.final_round_timers]);
 
   useEffect(() => {
-    ws.current = new WebSocket(`wss://${window.location.host}/api/ws`);
+    ws.current = new WebSocket(`ws://localhost:8080/api/ws`);
     ws.current.onopen = function () {
       console.log("game connected to server");
       const session = cookieCutter.get("session");
