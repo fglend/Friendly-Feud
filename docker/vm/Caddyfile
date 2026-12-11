@@ -1,0 +1,19 @@
+{$DOMAIN} {
+	# Option A (default): Caddy gets a free Let's Encrypt certificate automatically.
+	#   Requires: DOMAIN's DNS points to this VM AND ports 80/443 are reachable from the internet.
+	#
+	# Option B: a certificate issued by university IT. Put the files in ./certs and uncomment:
+	# tls /certs/fullchain.pem /certs/privkey.pem
+
+	encode gzip
+
+	# Go backend: WebSocket (/api/ws), health, logo uploads
+	handle /api/* {
+		reverse_proxy famf:8080
+	}
+
+	# Next.js frontend
+	handle {
+		reverse_proxy famf:3000
+	}
+}

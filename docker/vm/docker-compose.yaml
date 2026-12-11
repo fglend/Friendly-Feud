@@ -1,0 +1,37 @@
+# Production setup for a VM with a real domain and HTTPS certificate.
+#   cp .env.example .env   # then set DOMAIN
+#   docker compose up -d --build
+services:
+  famf:
+    build:
+      context: ../..
+      dockerfile: Dockerfile.allinone
+    image: famf-allinone:local
+    restart: unless-stopped
+    environment:
+      # Shows "Join at https://<domain>" on the title screen
+      NEXT_PUBLIC_TITLE_URL: https://${DOMAIN}
+      # memory = rooms are lost on restart
+      FAMF_STORE: memory
+    # Not published: only Caddy talks to it (frontend :3000, backend :8080)
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on:
+      - famf
+    ports:
+      - 80:80
+      - 443:443
+      - 443:443/udp
+    environment:
+      DOMAIN: ${DOMAIN}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./certs:/certs:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
+volumes:
+  caddy_data:
+  caddy_config:

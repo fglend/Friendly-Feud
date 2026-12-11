@@ -12,3 +12,8 @@ backend/famf.db
 test-results/
 backend/.cache/
 .vscode
+
+# VM deployment secrets
+docker/vm/.env
+docker/vm/certs/*
+!docker/vm/certs/.gitkeep
