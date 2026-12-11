@@ -1,3 +1,4 @@
+import { getWebSocketUrl } from "@/lib/utils";
 import HostBuzzersPage from "@/components/HostBuzzersPage";
 import { ERROR_CODES } from "@/i18n/errorCodes";
 import { Game, WSAction, WSEvent } from "@/types/game";
@@ -31,7 +32,7 @@ export default function BuzzersPage() {
   }
 
   useEffect(() => {
-    ws.current = new WebSocket(`ws://localhost:8080/api/ws`);
+    ws.current = new WebSocket(getWebSocketUrl());
     ws.current.onopen = function () {
       console.log("game connected to server");
       const session = cookieCutter.get("session");
