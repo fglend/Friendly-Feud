@@ -21,7 +21,7 @@ export default function TeamControls({ game, setGame, team, send, setPointsGiven
         disabled={pointsGiven.state}
         id={`team${team}GivePointsButton`}
         aria-keyshortcuts={team === 0 ? "<" : ">"}
-        className={`border-4 text-2xl ${pointsGiven.color} rounded p-10 ${pointsGiven.textColor}`}
+        className="ui-btn ui-btn-success ui-btn-lg"
         onClick={() => {
           game.teams[team].points = game.point_tracker[game.round] + game.teams[team].points;
           setPointsGiven({
@@ -43,7 +43,7 @@ export default function TeamControls({ game, setGame, team, send, setPointsGiven
     return (
       <button
         id={`team${team}MistakeButton`}
-        className="rounded border-4 bg-failure-500 p-10 text-2xl text-foreground"
+        className="ui-btn ui-btn-danger ui-btn-lg"
         onClick={() => {
           if (game.teams[team].mistakes < 3) game.teams[team].mistakes++;
           // @ts-expect-error: need a better way to update these values

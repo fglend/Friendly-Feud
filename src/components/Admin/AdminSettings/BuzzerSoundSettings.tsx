@@ -59,10 +59,10 @@ export default function BuzzerSoundSettings({ game, setGame, send }: BuzzerSound
         <div className="flex flex-row items-center space-x-5">
           <div className="flex flex-row items-center space-x-2">
             <ToolTipIcon message={t("Allow players to hear sound on their devices when they press their buzzer")} />
-            <p className="text-xl normal-case text-foreground">{t("Player Buzzer Sounds")}</p>
+            <p className="text-lg normal-case text-foreground">{t("Player Buzzer Sounds")}</p>
           </div>
           <input
-            className="size-4 rounded placeholder:text-secondary-900"
+            className="ui-check"
             checked={game.settings.player_buzzer_sound}
             onChange={handlePlayerBuzzerSoundChange}
             type="checkbox"
@@ -74,10 +74,10 @@ export default function BuzzerSoundSettings({ game, setGame, send }: BuzzerSound
         <div className="flex flex-row items-center space-x-5">
           <div className="flex flex-row items-center space-x-2">
             <ToolTipIcon message={t("Only play sound for the first player to buzz in")} />
-            <p className="text-xl normal-case text-foreground">{t("First Press Only")}</p>
+            <p className="text-lg normal-case text-foreground">{t("First Press Only")}</p>
           </div>
           <input
-            className="size-4 rounded placeholder:text-secondary-900"
+            className="ui-check"
             checked={game.settings.first_buzzer_sound_only}
             disabled={!game.settings.player_buzzer_sound}
             onChange={handleFirstBuzzerSoundOnlyChange}

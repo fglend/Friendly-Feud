@@ -16,13 +16,17 @@ function FinalRoundPointTotalsTextFunction({
 }: FinalRoundPointTotalsTextFunctionProps) {
   const { t } = useTranslation();
   const backgroundColor =
-    (isFinalSecond && place === 1) || (!isFinalSecond && place === 0) ? "bg-primary-200" : "bg-secondary-300";
+    (isFinalSecond && place === 1) || (!isFinalSecond && place === 0)
+      ? "border-warning-500 bg-warning-500/15"
+      : "border-secondary-700/50 bg-secondary-300/60";
   return (
     <div
-      className={`flex flex-row items-center space-x-2 rounded-3xl border-2 p-4 text-2xl text-foreground ${backgroundColor} text-foreground`}
+      className={`flex flex-row items-center gap-2 rounded-2xl border-2 px-5 py-3 text-xl text-foreground ${backgroundColor}`}
     >
       <p id={`finalRoundPointTotal${place}TitleText`}>{t(title)}: </p>
-      <p id={`finalRoundPointTotal${place}TotalText`}>{total}</p>
+      <p id={`finalRoundPointTotal${place}TotalText`} className="font-display text-3xl font-black">
+        {total}
+      </p>
     </div>
   );
 }
@@ -37,7 +41,7 @@ export default function FinalRoundPointTotals({ game }: FinalRoundPointTotalsPro
   const roundOneTotal = calculateTotalPoints(game.final_round);
   const roundTwoTotal = calculateTotalPoints(game.final_round_2);
   return (
-    <div className="flex flex-row items-center justify-start space-x-5 py-3">
+    <div className="flex flex-row flex-wrap items-center justify-center gap-3">
       <FinalRoundPointTotalsTextFunction
         title="Round one"
         total={roundOneTotal}

@@ -1,11 +1,11 @@
 import CreateNewGameButton from "@/components/Admin/CreateNewGameButton";
 import GameLoader from "@/components/Admin/GameLoader";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
+import { WSEvent } from "@/src/types";
 import Link from "next/link";
 import { Dispatch, SetStateAction } from "react";
 import { useTranslation } from "react-i18next";
 import HelpButton from "../HelpButton";
-import { WSEvent } from "@/src/types";
 
 interface RoomSettingsProps {
   room: string;
@@ -26,30 +26,30 @@ export default function RoomSettings({
 }: RoomSettingsProps) {
   const { i18n, t } = useTranslation();
   return (
-    <div className="min-h-full">
-      {/* ROOM CODE TEXT */}
-      <p id="roomCodeText" className="p-4 text-center text-8xl font-semibold uppercase text-foreground">
-        {room}
-      </p>
-      <hr />
-      <div className="flex flex-row items-center justify-evenly p-5">
+    <div className="ui-panel flex flex-col gap-6">
+      <div className="flex flex-col items-center justify-between gap-5 md:flex-row">
+        {/* ROOM CODE TEXT */}
+        <div className="flex flex-col items-center md:items-start">
+          <span className="ui-label">{t("Room Code")}</span>
+          <p id="roomCodeText" className="font-display text-7xl font-black uppercase tracking-[0.2em] text-foreground">
+            {room}
+          </p>
+        </div>
         {/* ADMIN BUTTONS */}
-        <Link href="/game" target="_blank" id="openGameWindowButton">
-          <button className="text-2xl">
-            <div className="flex justify-center rounded bg-success-300 p-5 text-foreground hover:shadow-md">
+        <div className="flex flex-row flex-wrap items-center justify-center gap-3">
+          <Link href="/game" target="_blank" id="openGameWindowButton">
+            <button className="ui-btn ui-btn-primary" tabIndex={-1}>
               {t("Open Game Window")}
-            </div>
-          </button>
-        </Link>
-        <CreateNewGameButton />
-        <HelpButton doc="/help" />
-        <button id="quitButton" className="text-2xl" onClick={() => quitGame(true)}>
-          <div className="flex w-32 justify-center rounded bg-failure-200 p-2 text-foreground hover:shadow-md">
+            </button>
+          </Link>
+          <CreateNewGameButton />
+          <HelpButton doc="/help" textSize="text-lg" />
+          <button id="quitButton" className="ui-btn ui-btn-danger-ghost" onClick={() => quitGame(true)}>
             {t("Quit")}
-          </div>
-        </button>
+          </button>
+        </div>
       </div>
-      <div className="m-5 flex flex-row items-center justify-evenly">
+      <div className="flex flex-col items-start justify-between gap-5 border-t border-secondary-700/40 pt-5 md:flex-row md:items-end">
         <LanguageSwitcher
           onChange={(e) => {
             i18n.changeLanguage(e.target.value);

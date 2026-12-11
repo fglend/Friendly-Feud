@@ -101,7 +101,7 @@ export default function AdminPage({ ws, game, setGame, room, quitGame, playerId 
 
   return (
     <div
-      className="lg:min-w-0"
+      className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 py-6 lg:min-w-0"
       style={{
         minWidth: "100vh",
       }}
@@ -114,7 +114,6 @@ export default function AdminPage({ ws, game, setGame, room, quitGame, playerId 
         setCsvFileUploadText={setCsvFileUploadText}
         quitGame={quitGame}
       />
-      <hr className="my-12" />
       <TitlesAndLogoSettings
         game={game}
         send={send}
@@ -123,7 +122,6 @@ export default function AdminPage({ ws, game, setGame, room, quitGame, playerId 
         setImageUploaded={setImageUploaded}
         imageUploaded={imageUploaded}
       />
-      <hr className="my-12" />
       {/* ADMIN CONTROLS */}
       <AdminSettings game={game} setGame={setGame} send={send} hostPassword={hostPassword} />
       <GameDisplay

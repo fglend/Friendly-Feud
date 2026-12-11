@@ -17,15 +17,18 @@ interface AdminSettingsProps {
 export default function AdminSettings({ game, setGame, send, hostPassword }: AdminSettingsProps) {
   const { t } = useTranslation();
   return (
-    <div className="flex flex-col items-center">
-      <div className="grid grid-cols-2 gap-x-48 gap-y-10">
+    <div className="ui-panel">
+      <div className="grid items-start gap-6 md:grid-cols-2">
         <ThemeSwitcher game={game} setGame={setGame} send={send} />
         <FinalRoundTitleChanger game={game} setGame={setGame} send={send} />
         <BuzzerSoundSettings game={game} setGame={setGame} send={send} />
-        <div className="flex flex-row items-center space-x-2">
+        <div className="flex flex-row items-center gap-3">
           <ToolTipIcon message={t("Used when setting up buzzers on an external admin device.")} />
-          <p className="text-xl capitalize text-foreground">{t("host password")}:</p>
-          <p id="hostPassword" className="rounded-sm bg-secondary-500 p-2 text-xl text-foreground">
+          <p className="text-lg capitalize text-foreground">{t("host password")}:</p>
+          <p
+            id="hostPassword"
+            className="rounded-xl border border-secondary-700/60 bg-secondary-300/80 px-3 py-1.5 font-mono text-lg tracking-wider text-foreground"
+          >
             {hostPassword}
           </p>
         </div>

@@ -10,10 +10,10 @@ export default function LanguageSwitcher({ onChange }: LanguageSwitcherProps) {
   const { i18n, t } = useTranslation();
   return (
     <div className="flex items-center gap-4 ">
-      <Languages color="gray" />
+      <Languages className="text-foreground/60" />
       <select
         id="languageInput"
-        className="w-full rounded-lg bg-secondary-300 p-2 capitalize text-foreground sm:w-fit"
+        className="ui-input w-full capitalize sm:w-fit"
         value={i18n.language}
         onChange={
           onChange

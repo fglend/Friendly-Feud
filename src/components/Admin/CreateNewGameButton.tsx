@@ -5,10 +5,8 @@ export default function CreateNewGameButton() {
   const { t } = useTranslation();
   return (
     <Link href="/new" id="createNewGameButton" target="_blank">
-      <button className="text-2xl">
-        <div className="flex justify-center rounded bg-primary-200 p-5 text-foreground hover:shadow-md">
-          {t("Create New Game")}
-        </div>
+      <button className="ui-btn ui-btn-neutral" tabIndex={-1}>
+        {t("Create New Game")}
       </button>
     </Link>
   );

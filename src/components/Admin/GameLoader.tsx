@@ -71,48 +71,45 @@ const GameLoader = ({ gameSelector, send, setCsvFileUpload, setCsvFileUploadText
     fileInputRef.current!.value = "";
   }
   return (
-    <div className="flex flex-col rounded  border-2">
-      <div className="flex translate-y-3 flex-row  items-center justify-center space-x-5 p-2">
+    <div className="flex flex-col gap-2">
+      <span className="ui-label">{t("Load Game")}</span>
+      <div className="flex flex-row flex-wrap items-center gap-3">
         {gameSelector.length > 0 ? (
-          <div>
-            <select
-              id="gameSelector"
-              value={selectedGame}
-              className="rounded border-2 bg-secondary-500 text-foreground"
-              onChange={(e) => {
-                setSelectedGame(e.target.value);
-                send({
-                  action: "load_game",
-                  file: e.target.value,
-                  lang: i18n.language,
-                });
-              }}
-            >
-              <option disabled value="">
-                {t("Select question set")}
+          <select
+            id="gameSelector"
+            value={selectedGame}
+            className="ui-input min-w-64"
+            onChange={(e) => {
+              setSelectedGame(e.target.value);
+              send({
+                action: "load_game",
+                file: e.target.value,
+                lang: i18n.language,
+              });
+            }}
+          >
+            <option disabled value="">
+              {t("Select question set")}
+            </option>
+            {gameSelector.map((value, index) => (
+              <option key={`set-${index}`} value={value}>
+                {value.replace(".json", "")}
               </option>
-              {gameSelector.map((value, index) => (
-                <option key={`set-${index}`} value={value}>
-                  {value.replace(".json", "")}
-                </option>
-              ))}
-            </select>
-          </div>
+            ))}
+          </select>
         ) : null}
         <div id="gamePickerFileUploadButton">
-          <label htmlFor="gamePickerFileUpload">
-            <div className="flow-row flex items-center space-x-2">
-              <ToolTipIcon
-                Icon={FileUp}
-                size={32}
-                cursor="pointer"
-                message={`CSV ${t("Expected format")}: ${t("Question")}, ${t("Answer")}, ${t("Points")}, ${t("Answer")}, ${t("Points")} ...`}
-              />
-              <div>
-                <p className="text-s text-secondary-900">{t("upload game")}</p>
-                <p className="text-xs text-secondary-900">.json, .csv</p>
-              </div>
-            </div>
+          <label htmlFor="gamePickerFileUpload" className="ui-btn ui-btn-ghost py-2">
+            <ToolTipIcon
+              Icon={FileUp}
+              size={24}
+              cursor="pointer"
+              message={`CSV ${t("Expected format")}: ${t("Question")}, ${t("Answer")}, ${t("Points")}, ${t("Answer")}, ${t("Points")} ...`}
+            />
+            <span className="flex flex-col items-start leading-tight">
+              <span className="text-base">{t("upload game")}</span>
+              <span className="text-xs font-normal opacity-60">.json, .csv</span>
+            </span>
           </label>
           {/* CSV Upload */}
           <input
@@ -124,12 +121,6 @@ const GameLoader = ({ gameSelector, send, setCsvFileUpload, setCsvFileUploadText
             onChange={handleGameUpload}
           />
         </div>
-      </div>
-      <div className="flex flex-row">
-        <span className="inline shrink translate-x-3 translate-y-3 bg-background px-2 text-foreground">
-          {t("Load Game")}
-        </span>
-        <div className="grow" />
       </div>
     </div>
   );

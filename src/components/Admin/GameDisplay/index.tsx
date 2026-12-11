@@ -67,13 +67,15 @@ export default function GameDisplay({
   console.debug("Current round:", current_round);
 
   return (
-    <div>
-      <div className="flex-col space-y-5 p-5">
-        <hr />
-        <div className="flex flex-row items-baseline justify-evenly">
+    <div className="flex flex-col gap-6">
+      <div className="ui-panel flex flex-col gap-5">
+        <div className="flex flex-row flex-wrap items-center justify-between gap-4">
           <TitleMusic />
           {/* CURRENT SCREEN TEXT */}
-          <p id="currentScreenText" className="pt-5 text-center text-2xl text-foreground">
+          <p
+            id="currentScreenText"
+            className="rounded-full border border-warning-500/60 bg-warning-500/15 px-5 py-2 text-center text-xl font-semibold text-foreground"
+          >
             {" "}
             {t("Current Screen")}: {current_screen}
           </p>
@@ -102,11 +104,12 @@ export default function GameDisplay({
           ))}
         </div>
 
-        <div className="flex grow flex-row space-x-10">
+        <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
           {/* TITLE SCREEN BUTTON */}
           <button
             id="titleCardButton"
-            className="grow rounded border-4 bg-secondary-300 p-10 text-2xl text-foreground"
+            aria-pressed={game.title}
+            className="ui-btn ui-btn-neutral ui-btn-lg"
             onClick={() => {
               game.title = true;
               game.round = 0;
@@ -126,7 +129,8 @@ export default function GameDisplay({
           {game.final_round ? (
             <button
               id="finalRoundButton"
-              className="grow rounded border-4 bg-secondary-300 p-10 text-2xl text-foreground"
+              aria-pressed={game.is_final_round}
+              className="ui-btn ui-btn-neutral ui-btn-lg"
               onClick={() => {
                 game.title = false;
                 game.is_final_round = true;
@@ -146,7 +150,7 @@ export default function GameDisplay({
 
           {/* ROUND SELECTOR */}
           <select
-            className="grow rounded border-4 bg-secondary-300 p-10 text-2xl text-foreground"
+            className="ui-input min-h-20 rounded-[20px] text-xl font-semibold"
             id="roundSelector"
             value={game.round}
             onChange={(e) => {
@@ -174,11 +178,11 @@ export default function GameDisplay({
           </select>
         </div>
         {/* START ROUND 1 BUTTON */}
-        <div className="flex flex-row space-x-10">
+        <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
           <button
             id="startRoundOneButton"
             aria-keyshortcuts="S"
-            className="grow rounded border-4 bg-secondary-300 p-10 text-2xl text-foreground"
+            className="ui-btn ui-btn-primary ui-btn-lg"
             onClick={() => {
               game.title = false;
               game.is_final_round = false;
@@ -201,7 +205,7 @@ export default function GameDisplay({
 
           {/* NEXT ROUND BUTTON */}
           <button
-            className="grow rounded border-4 bg-secondary-300 p-10 text-2xl text-foreground"
+            className="ui-btn ui-btn-primary ui-btn-lg"
             id="nextRoundButton"
             aria-keyshortcuts="N"
             onClick={() => {
@@ -229,16 +233,23 @@ export default function GameDisplay({
           <button
             id="showMistakeButton"
             aria-keyshortcuts="X"
-            className="flex grow flex-row items-center justify-center rounded border-4 bg-secondary-300 p-10 text-2xl text-foreground"
+            className="ui-btn ui-btn-neutral ui-btn-lg"
             onClick={() => {
               send({ action: "show_mistake" });
             }}
           >
-            <Image width={150} height={150} style={{ objectFit: "contain" }} src="/x.svg" alt="Show Mistake" />
+            <Image
+              width={150}
+              height={150}
+              className="h-12 w-auto drop-shadow"
+              style={{ objectFit: "contain" }}
+              src="/x.svg"
+              alt="Show Mistake"
+            />
           </button>
           <button
             id="resetMistakesButton"
-            className="grow rounded border-4 bg-secondary-300 p-10 text-2xl text-foreground"
+            className="ui-btn ui-btn-ghost ui-btn-lg"
             onClick={() => {
               for (const team in game.teams) {
                 game.teams[team].mistakes = 0;
@@ -253,7 +264,7 @@ export default function GameDisplay({
         </div>
 
         {/* GETS POINTS MISTAKE */}
-        <div className="grid grid-flow-col grid-rows-2 gap-5">
+        <div className="grid grid-flow-col grid-rows-2 gap-3">
           <TeamControls
             game={game}
             setGame={setGame}
@@ -272,24 +283,23 @@ export default function GameDisplay({
           />
         </div>
       </div>
-      <hr />
 
       {/* IS NOT THE FINAL ROUND */}
       {!game.is_final_round ? (
         // GAME BOARD CONTROLS
-        <div>
-          <div className="flex flex-col space-y-2 px-10 pt-5">
+        <div className="flex flex-col gap-6">
+          <div className="ui-panel flex flex-col gap-4">
             {/* QUESTION */}
-            <p id="currentRoundQuestionText" className="text-3xl font-bold text-foreground">
+            <p id="currentRoundQuestionText" className="font-display text-4xl font-bold tracking-wide text-foreground">
               {current_round.question}
             </p>
             {/* POINT TRACKER */}
-            <div className="flex flex-row items-center justify-between space-x-5 border-4 p-2">
+            <div className="flex flex-row items-center justify-between gap-5 rounded-2xl border border-secondary-700/50 bg-secondary-300/60 px-4 py-2">
               <div className="flex flex-row items-center space-x-5">
                 <h3 id="pointsText" className="text-xl  text-foreground">
                   {t("Points")}:{" "}
                 </h3>
-                <h3 id="pointsNumberText" className="grow text-2xl  text-foreground">
+                <h3 id="pointsNumberText" className="grow font-display text-4xl font-black text-warning-500">
                   {t("number", { count: game.point_tracker[game.round] })}
                 </h3>
               </div>
@@ -302,7 +312,7 @@ export default function GameDisplay({
                   type="number"
                   id="multiplierInput"
                   min="1"
-                  className="w-24 border-2 bg-secondary-200 p-1 text-foreground placeholder:text-secondary-900"
+                  className="ui-input w-24 text-center"
                   value={current_round.multiply}
                   placeholder={t("multiplier")}
                   onChange={(e) => {
@@ -318,110 +328,111 @@ export default function GameDisplay({
                 />
               </div>
             </div>
-          </div>
 
-          {/* GAME BOARD BUTTONS */}
-          <div className=" mx-10 mt-5 grid grid-flow-col grid-rows-4 gap-3  rounded border-4 p-3 text-white ">
-            {current_round.answers.map((x, index) => (
-              <div
-                key={`answer-${index}`}
-                className={`${
-                  x.trig ? "bg-secondary-500" : "bg-primary-700"
-                } rounded border-2 text-2xl font-extrabold uppercase`}
-              >
-                <button
-                  className="flex min-h-full min-w-full flex-row items-center justify-center p-5"
-                  id={`question${index}Button`}
-                  onClick={() => {
-                    x.trig = !x.trig;
-                    // @ts-expect-error: need a better way to update these values
-                    setGame((prv) => ({ ...prv }));
-
-                    if (x.trig) {
-                      game.point_tracker[game.round] = game.point_tracker[game.round] + x.pnt * current_round.multiply;
+            {/* GAME BOARD BUTTONS */}
+            <div className="grid grid-flow-col grid-rows-4 gap-3">
+              {current_round.answers.map((x, index) => (
+                <div key={`answer-${index}`} className="text-xl font-bold uppercase">
+                  <button
+                    aria-pressed={x.trig}
+                    className={`ui-btn ui-btn-lg w-full justify-between font-display text-2xl tracking-wide ${
+                      x.trig ? "ui-btn-neutral opacity-60" : "ui-btn-primary"
+                    }`}
+                    id={`question${index}Button`}
+                    onClick={() => {
+                      x.trig = !x.trig;
                       // @ts-expect-error: need a better way to update these values
                       setGame((prv) => ({ ...prv }));
-                      send({ action: "reveal" });
-                    } else {
-                      game.point_tracker[game.round] = game.point_tracker[game.round] - x.pnt * current_round.multiply;
-                      if (game.point_tracker[game.round] < 0) {
-                        game.point_tracker[game.round] = 0;
+
+                      if (x.trig) {
+                        game.point_tracker[game.round] =
+                          game.point_tracker[game.round] + x.pnt * current_round.multiply;
+                        // @ts-expect-error: need a better way to update these values
+                        setGame((prv) => ({ ...prv }));
+                        send({ action: "reveal" });
+                      } else {
+                        game.point_tracker[game.round] =
+                          game.point_tracker[game.round] - x.pnt * current_round.multiply;
+                        if (game.point_tracker[game.round] < 0) {
+                          game.point_tracker[game.round] = 0;
+                        }
+                        // @ts-expect-error: need a better way to update these values
+                        setGame((prv) => ({ ...prv }));
                       }
-                      // @ts-expect-error: need a better way to update these values
-                      setGame((prv) => ({ ...prv }));
-                    }
-                    send({ action: "data", data: game });
-                  }}
-                >
-                  <div className="grow">{x.ans}</div>
-                  <div id={`answer${index}PointsText`} className="p-2">
-                    {t("number", { count: x.pnt })}
-                  </div>
-                </button>
-              </div>
-            ))}
+                      send({ action: "data", data: game });
+                    }}
+                  >
+                    <div className="grow text-left">{x.ans}</div>
+                    <div id={`answer${index}PointsText`} className="rounded-lg bg-black/20 px-3 py-1 font-black">
+                      {t("number", { count: x.pnt })}
+                    </div>
+                  </button>
+                </div>
+              ))}
+            </div>
           </div>
 
           {/* BUZZERS AND PLAYERS */}
-          <div className="grid grid-cols-2 gap-4 p-5">
-            <h1 className="text-2xl capitalize text-foreground">{t("Buzzer Order")}</h1>
-            <h1 className="text-2xl capitalize text-foreground">{t("players")}</h1>
-            <div className="h-48 overflow-y-scroll rounded border-4 p-5 text-center">
-              <div className="flex h-full  flex-col justify-between space-y-2">
-                <div className="">
-                  {game.buzzed.length > 0 ? (
-                    <div className="flex flex-row items-center space-x-5">
-                      {/* active clear buzzers button */}
-                      <button
-                        id="clearBuzzersButton"
-                        aria-keyshortcuts="C"
-                        className="rounded border-4 bg-failure-200 p-2 text-foreground hover:bg-failure-500"
-                        onClick={() => {
-                          send({ action: "clearbuzzers" });
-                        }}
-                      >
-                        {t("Clear Buzzers")}
-                      </button>
-                      <p className="text-secondary-900">{t("Changing rounds also clears buzzers")}</p>
-                    </div>
-                  ) : (
-                    <div className="flex flex-row items-center space-x-5">
-                      {/* disabled clear buzzers button */}
-                      <button
-                        id="clearBuzzersButtonDisabled"
-                        className="rounded border-4 bg-secondary-500 p-2 text-foreground"
-                      >
-                        {t("Clear Buzzers")}
-                      </button>
-                      <p className="text-secondary-900">{t("Changing rounds also clears buzzers")}</p>
-                    </div>
-                  )}
-                </div>
-                <hr />
-                <div className="grow">
-                  <BuzzerTable game={game} />
+          <div className="grid gap-6 md:grid-cols-2">
+            <div className="ui-panel flex flex-col gap-3">
+              <h2 className="text-xl font-semibold capitalize text-foreground">{t("Buzzer Order")}</h2>
+              <div className="h-48 overflow-y-auto text-center">
+                <div className="flex h-full  flex-col justify-between space-y-2">
+                  <div className="">
+                    {game.buzzed.length > 0 ? (
+                      <div className="flex flex-row items-center space-x-5">
+                        {/* active clear buzzers button */}
+                        <button
+                          id="clearBuzzersButton"
+                          aria-keyshortcuts="C"
+                          className="ui-btn ui-btn-danger py-2"
+                          onClick={() => {
+                            send({ action: "clearbuzzers" });
+                          }}
+                        >
+                          {t("Clear Buzzers")}
+                        </button>
+                        <p className="text-secondary-900">{t("Changing rounds also clears buzzers")}</p>
+                      </div>
+                    ) : (
+                      <div className="flex flex-row items-center space-x-5">
+                        {/* disabled clear buzzers button */}
+                        <button id="clearBuzzersButtonDisabled" className="ui-btn ui-btn-neutral py-2" disabled>
+                          {t("Clear Buzzers")}
+                        </button>
+                        <p className="text-secondary-900">{t("Changing rounds also clears buzzers")}</p>
+                      </div>
+                    )}
+                  </div>
+                  <div className="grow border-t border-secondary-700/40 pt-2">
+                    <BuzzerTable game={game} />
+                  </div>
                 </div>
               </div>
             </div>
-            <Players game={game} setGame={setGame} ws={ws} room={room} />
+            <div className="ui-panel flex flex-col gap-3">
+              <h2 className="text-xl font-semibold capitalize text-foreground">{t("players")}</h2>
+              <Players game={game} setGame={setGame} ws={ws} room={room} />
+            </div>
           </div>
         </div>
       ) : (
         // FINAL ROUND
-        <div>
-          <Players game={game} setGame={setGame} ws={ws} room={room} />
-          <div className="p-5">
+        <div className="flex flex-col gap-6">
+          <div className="ui-panel">
+            <Players game={game} setGame={setGame} ws={ws} room={room} />
+          </div>
+          <div className="ui-panel flex flex-col gap-4">
             {/* FINAL ROUND TEXT */}
-            <h2 id="finalRoundNumberText" className="py-5 text-center text-6xl text-foreground">
+            <h2 id="finalRoundNumberText" className="text-center font-display text-6xl font-black text-foreground">
               {t("Final Round")} {t("number", { count: game.is_final_second ? 2 : 1 })}
             </h2>
-            <hr />
-            <div className="flex flex-row items-center justify-evenly space-x-5 py-5">
+            <div className="flex flex-row flex-wrap items-center justify-evenly gap-4 border-t border-secondary-700/40 pt-4">
               {/* START FINAL ROUND 2 */}
               {!game.is_final_second ? (
                 <button
                   id="startFinalRound2Button"
-                  className={`rounded border-4 bg-secondary-300 p-5 text-3xl text-foreground ${timerStarted ? "opacity-50" : ""}`}
+                  className="ui-btn ui-btn-neutral ui-btn-lg"
                   disabled={timerStarted}
                   onClick={() => {
                     console.debug(game);
@@ -440,11 +451,11 @@ export default function GameDisplay({
                   {t("start")} {t("Final Round")} {t("number", { count: 2 })}
                 </button>
               ) : (
-                <div className="flex flex-row items-center justify-evenly space-x-5 py-5 text-foreground">
+                <div className="flex flex-row flex-wrap items-center justify-evenly gap-4">
                   {/* GO BACK TO FINAL ROUND 1 */}
                   <button
                     id="backToRound1FinalButton"
-                    className={`rounded border-4 bg-secondary-300 p-5 text-3xl ${timerStarted ? "opacity-50" : ""}`}
+                    className="ui-btn ui-btn-neutral ui-btn-lg"
                     disabled={timerStarted}
                     onClick={() => {
                       game.is_final_round = true;
@@ -467,7 +478,7 @@ export default function GameDisplay({
                       {game.hide_first_round ? (
                         <button
                           id="revealFirstRoundFinalButton"
-                          className="rounded border-4 bg-secondary-300 p-5 text-3xl text-foreground"
+                          className="ui-btn ui-btn-neutral ui-btn-lg"
                           onClick={() => {
                             game.hide_first_round = false;
                             // @ts-expect-error: need a better way to update these values
@@ -481,7 +492,7 @@ export default function GameDisplay({
                         // HIDE FIRST ROUND ANSWERS
                         <button
                           id="hideFirstRoundAnswersButton"
-                          className="rounded border-4 bg-secondary-300 p-5 text-3xl text-foreground"
+                          className="ui-btn ui-btn-neutral ui-btn-lg"
                           onClick={() => {
                             game.hide_first_round = true;
                             // @ts-expect-error: need a better way to update these values
@@ -496,12 +507,12 @@ export default function GameDisplay({
                   ) : null}
                 </div>
               )}
-              <div className="flex px-2">
+              <div className="flex gap-2">
                 {!timerStarted ? (
                   /* START TIMER */
                   <button
                     id="startTimerButton"
-                    className={`rounded border-4 bg-secondary-300 p-5 text-3xl text-foreground ${timerCompleted ? "opacity-50" : ""}`}
+                    className="ui-btn ui-btn-success ui-btn-lg"
                     disabled={timerCompleted}
                     onClick={() => {
                       if (game.is_final_second) {
@@ -525,7 +536,7 @@ export default function GameDisplay({
                   /* STOP TIMER */
                   <button
                     id="stopTimerButton"
-                    className="rounded border-4 bg-secondary-300 p-5 text-3xl text-foreground"
+                    className="ui-btn ui-btn-neutral ui-btn-lg"
                     onClick={() => {
                       send({ action: "stop_timer" });
                       setTimerStarted(false);
@@ -535,7 +546,7 @@ export default function GameDisplay({
                   </button>
                 )}
                 <button
-                  className={`ml-2 rounded border-4 bg-secondary-300 p-5 text-3xl text-foreground ${!timerStarted ? "" : "opacity-50"}`}
+                  className="ui-btn ui-btn-ghost ui-btn-lg"
                   disabled={timerStarted}
                   id="resetTimerButton"
                   onClick={() => {

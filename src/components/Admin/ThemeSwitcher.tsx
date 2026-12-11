@@ -72,10 +72,10 @@ export default function ThemeSwitcher({ game, setGame, send }: ThemeSwitcherProp
 
   return (
     <div className="flex flex-row items-center space-x-5">
-      <Palette color="gray" />
+      <Palette className="text-foreground/60" />
       <select
         id="themeSwitcherInput"
-        className="w-full rounded-lg bg-secondary-300 p-2 capitalize text-foreground sm:w-fit"
+        className="ui-input w-full capitalize sm:w-fit"
         value={theme || "default"}
         onChange={(e) => handleThemeChange(e.target.value)}
         aria-label={t("Select theme")}

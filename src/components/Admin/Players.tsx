@@ -47,7 +47,7 @@ function PlayerActionButtons({ player, game, setGame, ws, room, teamNumber, inde
     <div className="flex flex-row space-x-2">
       {/* Toggle visibility button */}
       <button
-        className={`border-4 ${player.hidden ? "bg-secondary-300" : "bg-success-300"} rounded-lg p-2 hover:opacity-80`}
+        className={`ui-btn p-2 ${player.hidden ? "ui-btn-neutral" : "ui-btn-success"}`}
         id={`player${index}Team${teamNumber}HideGameButton`}
         onClick={toggleVisibility}
         title={t(player.hidden ? "Remove player's blindfold" : "Blindfold player")}
@@ -57,7 +57,7 @@ function PlayerActionButtons({ player, game, setGame, ws, room, teamNumber, inde
       {/* Remove player button */}
       <button
         id={`player${index}Team${teamNumber}QuitButton`}
-        className="rounded-lg border-4 bg-failure-300 p-2 hover:bg-failure-500"
+        className="ui-btn ui-btn-danger p-2"
         onClick={removePlayer}
         title={t("Remove player from game")}
       >
@@ -92,10 +92,13 @@ function TeamSection({ team, teamNumber, game, setGame, ws, room }: TeamSectionP
   return (
     <div>
       {team.map((player, index) => (
-        <div key={`teamSection-player-${player.id}`} className="m-2 flex flex-row items-center space-x-5 border-2">
+        <div
+          key={`teamSection-player-${player.id}`}
+          className="m-1 flex flex-row items-center gap-3 rounded-xl border border-secondary-700/40 bg-secondary-300/50 py-1 pl-3 pr-1"
+        >
           {/* Player information */}
           <div className="grow">
-            <p className="uppercase text-foreground">{player.name}</p>
+            <p className="truncate text-left font-semibold uppercase text-foreground">{player.name}</p>
           </div>
           {/* Player action buttons */}
           <PlayerActionButtons
@@ -136,19 +139,21 @@ export default function Players({ game, setGame, ws, room }: PlayersProps) {
 
   return (
     <div className="grow">
-      <div className="flex h-48 grow flex-row overflow-y-scroll rounded border-4 p-2 text-center">
+      <div className="flex h-48 grow flex-row gap-2 overflow-y-auto text-center">
         {/* Team 1 section */}
         <div className="grow">
-          <p className="text-foreground">{game.teams[0].name}</p>
-          <hr />
+          <p className="border-b border-secondary-700/40 pb-1 font-display text-xl font-bold uppercase text-foreground">
+            {game.teams[0].name}
+          </p>
           <TeamSection team={teams[0]} teamNumber={1} game={game} setGame={setGame} ws={ws} room={room} />
         </div>
         {/* Separator */}
-        <div className="h-full border bg-secondary-300" />
+        <div className="h-full w-px bg-secondary-700/40" />
         {/* Team 2 section */}
         <div className="grow">
-          <p className="text-foreground">{game.teams[1].name}</p>
-          <hr />
+          <p className="border-b border-secondary-700/40 pb-1 font-display text-xl font-bold uppercase text-foreground">
+            {game.teams[1].name}
+          </p>
           <TeamSection team={teams[1]} teamNumber={2} game={game} setGame={setGame} ws={ws} room={room} />
         </div>
       </div>

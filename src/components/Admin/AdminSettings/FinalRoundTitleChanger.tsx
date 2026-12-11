@@ -37,14 +37,14 @@ export default function FinalRoundTitleChanger({ game, setGame, send }: FinalRou
   };
 
   return (
-    <div className="flex flex-row items-center space-x-5">
-      <p className="text-xl text-foreground">{t("Final Round Title")}:</p>
+    <label className="flex flex-col gap-2">
+      <span className="ui-label">{t("Final Round Title")}</span>
       <input
         id="finalRoundTitleChangerInput"
-        className="w-32 rounded border-4 bg-secondary-500 p-1 text-xl text-foreground placeholder:text-secondary-900"
+        className="ui-input w-full"
         onChange={debounce(handleChange)}
         defaultValue={finalRoundTitle}
       ></input>
-    </div>
+    </label>
   );
 }

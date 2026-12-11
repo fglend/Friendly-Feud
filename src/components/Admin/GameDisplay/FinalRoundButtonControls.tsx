@@ -15,19 +15,19 @@ export default function FinalRoundButtonControls({ game, send, setGame }: FinalR
   return controlRound?.map((x, i) => (
     <div
       key={`${game.is_final_second ? "final-round-2" : "final-round-1"}-question-${i}`}
-      className="flex flex-col space-y-5 border-2 p-12"
+      className="flex flex-col gap-4 rounded-2xl border border-secondary-700/50 bg-secondary-300/40 p-6"
     >
-      <p className="text-3xl font-bold text-foreground">{x.question}</p>
+      <p className="font-display text-3xl font-bold tracking-wide text-foreground">{x.question}</p>
       {game.is_final_second && (
-        <div className="flex flex-row space-x-5 pb-2">
+        <div className="flex flex-row gap-3">
           {/* PARTNER'S ANSWER PROVIDED FINAL ROUND */}
-          <div className="w-48 grow p-5 align-middle text-3xl text-foreground">
+          <div className="w-48 grow self-center text-2xl text-foreground">
             <i>{t("Partner's Answer")}</i>: {game.final_round[i].input || `(${t("No Answer")})`}
           </div>
           {game.final_round[i].input && (
             <button
               id={`alreadyAnswered${i}Button`}
-              className="grow rounded border-4 bg-secondary-300 p-5 text-2xl text-foreground"
+              className="ui-btn ui-btn-neutral ui-btn-lg grow"
               onClick={() => send({ action: "duplicate" })}
             >
               {t("Already Answered")}
@@ -35,11 +35,11 @@ export default function FinalRoundButtonControls({ game, send, setGame }: FinalR
           )}
         </div>
       )}
-      <div className="flex flex-row space-x-5 pb-2">
+      <div className="flex flex-row gap-3">
         {/* ANSWER PROVIDED FINAL ROUND */}
         <input
           id={`finalRoundAnswer${i}Input`}
-          className="w-48 grow rounded border-4 bg-secondary-300 p-5 text-2xl text-foreground placeholder:text-secondary-900"
+          className="ui-input w-48 grow text-2xl"
           placeholder={t("Answer")}
           defaultValue={x.input}
           onChange={debounce((e: React.ChangeEvent<HTMLInputElement>) => {
@@ -75,7 +75,7 @@ export default function FinalRoundButtonControls({ game, send, setGame }: FinalR
 
         <button
           id={`finalRoundAnswer${i}RevealButton`}
-          className="grow rounded border-4 bg-secondary-300 p-5 text-2xl text-foreground"
+          className="ui-btn ui-btn-neutral ui-btn-lg grow"
           onClick={() => {
             setGame((prevGame) => {
               if (prevGame === null) {
@@ -109,12 +109,12 @@ export default function FinalRoundButtonControls({ game, send, setGame }: FinalR
           {t("Reveal Answer")}
         </button>
       </div>
-      <div className="flex flex-row space-x-5">
+      <div className="flex flex-row gap-3">
         {/* POINTS AWARDED FINAL ROUND */}
         <select
           id={`finalRoundAnswer${i}Selector`}
           value={x.selection}
-          className="w-48 grow rounded border-4 bg-secondary-300 p-5 text-2xl text-foreground"
+          className="ui-input w-48 grow text-2xl"
           onChange={(e) => {
             const xSelection = parseInt(e.target.value);
             setGame((prevGame) => {
@@ -154,7 +154,7 @@ export default function FinalRoundButtonControls({ game, send, setGame }: FinalR
         </select>
 
         <button
-          className="grow rounded border-4 bg-secondary-300 p-5 text-2xl text-foreground"
+          className="ui-btn ui-btn-neutral ui-btn-lg grow"
           id={`finalRoundAnswers${i}SubmitButton`}
           onClick={() => {
             const xPoints = x.selection !== 0 ? x.answers[x.selection - 1][1] : 0;
