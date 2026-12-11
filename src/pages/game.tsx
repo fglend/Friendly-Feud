@@ -5,6 +5,7 @@ import Round from "@/components/Round";
 import TeamName from "@/components/TeamName";
 import TitlePage from "@/components/Title/TitlePage";
 import { ERROR_CODES } from "@/i18n/errorCodes";
+import { suspenseMusic } from "@/lib/suspenseMusic";
 import { getWebSocketUrl } from "@/lib/utils";
 import { BuzzedState, Game, WSEvent } from "@/types/game";
 // @ts-expect-error: not sure if cookie-cutter is typed
@@ -24,6 +25,29 @@ export default function GamePage() {
   const [showMistake, setShowMistake] = useState(false);
   const [isHost, setIsHost] = useState(false);
   const [buzzed, setBuzzed] = useState<BuzzedState>({});
+  // True once the host reveals an answer or marks it wrong after a buzz; ends the suspense music
+  const [answerResolved, setAnswerResolved] = useState(false);
+
+  // Suspense music while a buzzed-in player is answering (regular rounds only)
+  const someoneBuzzed = !!game && !game.title && !game.is_final_round && (game.buzzed?.length ?? 0) > 0;
+  useEffect(() => {
+    if (!someoneBuzzed) setAnswerResolved(false);
+  }, [someoneBuzzed]);
+  useEffect(() => {
+    if (someoneBuzzed && !answerResolved) suspenseMusic.start();
+    else suspenseMusic.stop();
+  }, [someoneBuzzed, answerResolved]);
+  useEffect(() => {
+    // Browsers only allow sound after the viewer interacts with the page once
+    const unlock = () => suspenseMusic.unlock();
+    window.addEventListener("pointerdown", unlock);
+    window.addEventListener("keydown", unlock);
+    return () => {
+      window.removeEventListener("pointerdown", unlock);
+      window.removeEventListener("keydown", unlock);
+      suspenseMusic.stop();
+    };
+  }, []);
   const ws = useRef<WebSocket | null>(null);
   const refreshIntervalRef = useRef<NodeJS.Timeout | null>(null);
   const refreshCounterRef = useRef(0);
@@ -130,6 +154,7 @@ export default function GamePage() {
           setIsHost(newGameData.host.id === id);
         }
       } else if (json.action === "mistake" || json.action === "show_mistake") {
+        setAnswerResolved(true);
         const audio = new Audio("wrong.mp3");
         audio.play();
         setShowMistake(true);
@@ -140,6 +165,7 @@ export default function GamePage() {
         setGame(null);
         window.close();
       } else if (json.action === "reveal") {
+        setAnswerResolved(true);
         const audio = new Audio("good-answer.mp3");
         audio.play();
       } else if (json.action === "final_reveal") {
