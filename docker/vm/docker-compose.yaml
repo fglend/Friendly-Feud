@@ -9,8 +9,8 @@ services:
     image: famf-allinone:local
     restart: unless-stopped
     environment:
-      # Shows "Join at https://<domain>" on the title screen
-      NEXT_PUBLIC_TITLE_URL: https://${DOMAIN}
+      # Shows "Join at <url>" on the title screen (leave empty to hide)
+      NEXT_PUBLIC_TITLE_URL: ${TITLE_URL:-}
       # memory = rooms are lost on restart
       FAMF_STORE: memory
     # Not published: only Caddy talks to it (frontend :3000, backend :8080)
