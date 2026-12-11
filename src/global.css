@@ -222,6 +222,13 @@
   text-shadow: 0 2px 6px rgb(0 0 0 / 0.5);
 }
 
+/* Admin: highlight a control when its keyboard shortcut fires */
+.shortcut-flash {
+  outline: 4px solid #ffc83d !important;
+  outline-offset: 2px;
+  filter: brightness(1.25);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .board::before,
   .buzzer-ring,

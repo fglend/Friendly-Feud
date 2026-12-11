@@ -19,6 +19,7 @@ export default function HideGameQuestions({ game, setGame, send }: HideGameQuest
   return (
     <button
       id="hideQuestionsInput"
+      aria-keyshortcuts="A"
       className={`rounded border-4 p-10 text-2xl ${textColor} ${buttonColor} ${disabledOpacity}`}
       onClick={() => {
         setGame((prevGame) => {

@@ -20,6 +20,7 @@ export default function TeamControls({ game, setGame, team, send, setPointsGiven
       <button
         disabled={pointsGiven.state}
         id={`team${team}GivePointsButton`}
+        aria-keyshortcuts={team === 0 ? "<" : ">"}
         className={`border-4 text-2xl ${pointsGiven.color} rounded p-10 ${pointsGiven.textColor}`}
         onClick={() => {
           game.teams[team].points = game.point_tracker[game.round] + game.teams[team].points;

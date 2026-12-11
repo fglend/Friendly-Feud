@@ -2,9 +2,11 @@ import FinalRoundButtonControls from "@/components/Admin/GameDisplay/FinalRoundB
 import FinalRoundPointTotals from "@/components/Admin/GameDisplay/FinalRoundPointTotals";
 import TeamControls from "@/components/Admin/GameDisplay/TeamControls";
 import TitleMusic from "@/components/Admin/GameDisplay/TitleMusic";
+import { ADMIN_SHORTCUTS, useAdminShortcuts } from "@/components/Admin/GameDisplay/useAdminShortcuts";
 import HideGameQuestions from "@/components/Admin/HideGameQuestions";
 import Players from "@/components/Admin/Players";
 import BuzzerTable from "@/components/BuzzerTable";
+import { getTeamDisplayName } from "@/src/lib/utils";
 import { Game, WSEvent } from "@/src/types/game";
 import Image from "next/image";
 import { Dispatch, RefObject, SetStateAction } from "react";
@@ -38,6 +40,7 @@ export default function GameDisplay({
   setTimerCompleted,
 }: GameDisplayProps) {
   const { t } = useTranslation();
+  useAdminShortcuts();
 
   if (game.rounds == null) {
     {
@@ -74,6 +77,29 @@ export default function GameDisplay({
             {" "}
             {t("Current Screen")}: {current_screen}
           </p>
+        </div>
+
+        {/* KEYBOARD SHORTCUTS LEGEND */}
+        <div
+          id="adminShortcutsLegend"
+          className="flex flex-row flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm text-secondary-900"
+        >
+          {[
+            [0, `${t("Show questions")} / ${t("Hide questions")}`],
+            [1, t("Start Round 1")],
+            [2, t("Next Round")],
+            [3, t("mistake")],
+            [4, `${getTeamDisplayName(game.teams[0].name, 0, t)}: ${t("Gets Points")}`],
+            [5, `${getTeamDisplayName(game.teams[1].name, 1, t)}: ${t("Gets Points")}`],
+            [6, t("Clear Buzzers")],
+          ].map(([i, label]) => (
+            <span key={`shortcut-${i}`} className="flex items-center gap-1.5">
+              <kbd className="rounded-md border border-secondary-700 bg-secondary-300 px-2 py-0.5 font-mono text-foreground">
+                {ADMIN_SHORTCUTS[i as number].label}
+              </kbd>
+              {label}
+            </span>
+          ))}
         </div>
 
         <div className="flex grow flex-row space-x-10">
@@ -151,6 +177,7 @@ export default function GameDisplay({
         <div className="flex flex-row space-x-10">
           <button
             id="startRoundOneButton"
+            aria-keyshortcuts="S"
             className="grow rounded border-4 bg-secondary-300 p-10 text-2xl text-foreground"
             onClick={() => {
               game.title = false;
@@ -176,6 +203,7 @@ export default function GameDisplay({
           <button
             className="grow rounded border-4 bg-secondary-300 p-10 text-2xl text-foreground"
             id="nextRoundButton"
+            aria-keyshortcuts="N"
             onClick={() => {
               game.title = false;
               game.is_final_round = false;
@@ -200,6 +228,7 @@ export default function GameDisplay({
           </button>
           <button
             id="showMistakeButton"
+            aria-keyshortcuts="X"
             className="flex grow flex-row items-center justify-center rounded border-4 bg-secondary-300 p-10 text-2xl text-foreground"
             onClick={() => {
               send({ action: "show_mistake" });
@@ -345,6 +374,7 @@ export default function GameDisplay({
                       {/* active clear buzzers button */}
                       <button
                         id="clearBuzzersButton"
+                        aria-keyshortcuts="C"
                         className="rounded border-4 bg-failure-200 p-2 text-foreground hover:bg-failure-500"
                         onClick={() => {
                           send({ action: "clearbuzzers" });
