@@ -70,7 +70,7 @@ export default function GameDisplay({
     <div className="flex flex-col gap-6">
       <div className="ui-panel flex flex-col gap-5">
         <div className="flex flex-row flex-wrap items-center justify-between gap-4">
-          <TitleMusic />
+          <TitleMusic buzzCount={game.buzzed?.length ?? 0} />
           {/* CURRENT SCREEN TEXT */}
           <p
             id="currentScreenText"
