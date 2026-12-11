@@ -3,61 +3,115 @@ module.exports = {
   content: ["./src/**/*.{js,jsx,ts,tsx}"],
   darkMode: "media",
   theme: {
-    extend: {},
+    extend: {
+      fontFamily: {
+        display: ['"Big Shoulders"', '"Roboto Bold"', "sans-serif"],
+      },
+    },
   },
   variants: {
     extend: {},
   },
   plugins: [
     require("tailwindcss-themer")({
+      // "Showtime": night-blue game show look with the animated light background
       defaultTheme: {
         extend: {
           colors: {
-            background: "white",
+            background: "#070B24",
             success: {
-              900: "#14532D",
-              700: "#15803D",
-              500: "#22C55E",
-              300: "#86EFAC",
-              200: "#BBF7D0",
+              900: "#0E5A3A",
+              700: "#14874F",
+              500: "#22C77A",
+              300: "#5FE3A1",
+              200: "#A6F2C9",
             },
             secondary: {
-              900: "#A1A1AA",
-              700: "#D4D4D8",
-              500: "#E4E4E7",
-              300: "#F4F4F5",
-              200: "#FAFAFA",
+              200: "#0C1338",
+              300: "#141D52",
+              500: "#1F2B6B",
+              700: "#33438A",
+              900: "#93A2D6",
             },
             failure: {
-              900: "#7F1D1D",
-              700: "#B91C1C",
-              500: "#EF4444",
-              300: "#FCA5A5",
-              200: "#FECACA",
+              900: "#6B0F1F",
+              700: "#B3182F",
+              500: "#FF3B4E",
+              300: "#FF8592",
+              200: "#FFC2C8",
             },
             warning: {
-              900: "#713F12",
-              700: "#A16207",
-              500: "#EAB308",
-              200: "#FEF08A",
+              900: "#7A4D00",
+              700: "#C88A00",
+              500: "#FFC83D",
+              300: "#FFDB7A",
+              200: "#FFEAB0",
             },
             primary: {
-              900: "#1E3A8A",
-              700: "#1D4ED8",
-              500: "#6366F1",
-              300: "#93C5FD",
-              200: "#BFDBFE",
+              900: "#0B1A5C",
+              700: "#1636B8",
+              500: "#2F6BFF",
+              300: "#7FA6FF",
+              200: "#B9CEFF",
             },
-            foreground: "black",
+            foreground: "#EEF3FF",
             fastm: {
               text: "white",
-              holder: "black",
-              background: "blue",
+              holder: "#0C1338",
+              background: "#081038",
             },
           },
         },
       },
       themes: [
+        {
+          name: "classic",
+          extend: {
+            colors: {
+              background: "white",
+              success: {
+                900: "#14532D",
+                700: "#15803D",
+                500: "#22C55E",
+                300: "#86EFAC",
+                200: "#BBF7D0",
+              },
+              secondary: {
+                900: "#A1A1AA",
+                700: "#D4D4D8",
+                500: "#E4E4E7",
+                300: "#F4F4F5",
+                200: "#FAFAFA",
+              },
+              failure: {
+                900: "#7F1D1D",
+                700: "#B91C1C",
+                500: "#EF4444",
+                300: "#FCA5A5",
+                200: "#FECACA",
+              },
+              warning: {
+                900: "#713F12",
+                700: "#A16207",
+                500: "#EAB308",
+                200: "#FEF08A",
+              },
+              primary: {
+                900: "#1E3A8A",
+                700: "#1D4ED8",
+                500: "#6366F1",
+                300: "#93C5FD",
+                200: "#BFDBFE",
+              },
+              foreground: "black",
+              fastm: {
+                text: "white",
+                holder: "black",
+                background: "blue",
+              },
+            },
+          },
+        },
         {
           name: "darkTheme",
           extend: {

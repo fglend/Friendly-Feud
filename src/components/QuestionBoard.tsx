@@ -8,57 +8,62 @@ interface QuestionBoardProps {
 
 export default function QuestionBoard({ round }: QuestionBoardProps) {
   const { t } = useTranslation();
+  // On wide screens the board has columns of 4: fill the last column with blank panels
+  const blankSlots = (4 - (round.answers.length % 4)) % 4;
   return (
     <div className="flex flex-row items-center justify-center">
-      <div
-        className="grid grow gap-3 rounded-3xl border-black bg-black lg:grid-flow-col lg:grid-rows-4"
-        style={{ borderWidth: 12 }}
-      >
+      <div className="board grid grow gap-3 lg:grid-flow-col lg:grid-rows-4">
         {round.answers.map((x, index) => (
           <div
             key={`qboard-answer-${index}`}
-            className=" items-center rounded border-2 text-center font-extrabold uppercase"
+            className={`tile font-display font-extrabold uppercase ${x.trig ? "is-revealed" : ""}`}
           >
-            {x.trig ? (
-              // answered question
-              <div className="h-full bg-gradient-to-t from-primary-900 via-primary-500 to-primary-700">
-                <div className="flex h-full items-center justify-center">
-                  <p
-                    id={`answer${index}Answered`}
-                    className="grow px-5 text-2xl text-white"
-                    style={{ textShadow: "1px 2px 4px black" }}
+            <div className="tile-inner">
+              {/* Front: numbered panel, shown until the answer is revealed */}
+              <div className="tile-face justify-center bg-gradient-to-b from-primary-500 via-primary-700 to-primary-900">
+                {!x.trig && (
+                  <div
+                    className="flex min-w-[3.5rem] items-center justify-center rounded-full border-2 border-white/60 bg-gradient-to-b from-primary-700 to-primary-900 px-5 py-1"
+                    style={{ boxShadow: "0 4px 10px rgb(0 0 0 / 0.45), inset 0 1px 0 rgb(255 255 255 / 0.3)" }}
                   >
-                    {x.ans}
-                  </p>
-                  <div className="flex h-full items-center justify-center border-l-2 bg-gradient-to-t from-primary-700 to-primary-500 p-5 text-center">
                     <p
-                      className="text-4xl text-white"
-                      style={{ textShadow: "1px 2px 4px black" }}
-                      id={`answer${index}PointsText`}
+                      id={`answer${index}UnAnswered`}
+                      className="text-4xl font-black text-white"
+                      style={{ textShadow: "0 2px 4px rgb(0 0 0 / 0.6)" }}
                     >
-                      {t("number", { count: x.pnt })}
+                      {t("number", { count: index + 1 })}
                     </p>
                   </div>
-                </div>
+                )}
               </div>
-            ) : (
-              // unanswered question
-              <div className="flex h-full items-center justify-center bg-gradient-to-t from-primary-700 to-primary-500 py-3 ">
-                <div
-                  className="inline-block items-center justify-center rounded-full border-2 bg-gradient-to-tr from-primary-900 to-primary-700
-                      px-5 py-2"
-                  style={{ boxShadow: "3px 3px 2px black" }}
-                >
-                  <p
-                    id={`answer${index}UnAnswered`}
-                    className="self-center text-4xl font-black text-white"
-                    style={{ textShadow: "1px 2px 4px black" }}
-                  >
-                    {t("number", { count: index + 1 })}
-                  </p>
-                </div>
+
+              {/* Back: answer and points. Only rendered once revealed so answers never reach the page early */}
+              <div className="tile-face tile-back bg-gradient-to-b from-primary-300 via-primary-500 to-primary-700">
+                {x.trig && (
+                  <>
+                    <p
+                      id={`answer${index}Answered`}
+                      className="min-w-0 grow truncate px-5 text-left text-3xl tracking-wide text-white"
+                      style={{ textShadow: "0 2px 6px rgb(0 0 0 / 0.55)" }}
+                    >
+                      {x.ans}
+                    </p>
+                    <div className="flex h-full min-w-[4.5rem] items-center justify-center bg-gradient-to-b from-warning-300 to-warning-500 px-4">
+                      <p className="text-4xl font-black text-primary-900" id={`answer${index}PointsText`}>
+                        {t("number", { count: x.pnt })}
+                      </p>
+                    </div>
+                  </>
+                )}
               </div>
-            )}
+            </div>
+          </div>
+        ))}
+        {Array.from({ length: blankSlots }, (_, i) => (
+          <div key={`qboard-blank-${i}`} className="tile hidden lg:block" aria-hidden="true">
+            <div className="tile-inner">
+              <div className="tile-face bg-gradient-to-b from-primary-700 to-primary-900 opacity-50" />
+            </div>
           </div>
         ))}
       </div>

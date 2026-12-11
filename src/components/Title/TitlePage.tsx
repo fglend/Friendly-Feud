@@ -49,11 +49,12 @@ export default function TitlePage({ game }: TitlePageProps) {
   }
 
   return (
-    <div className="min-w-screen flex min-h-screen flex-col items-center justify-center bg-gradient-to-t from-primary-900 via-primary-200 to-primary-900 py-5">
+    <div className="min-w-screen title-backdrop flex min-h-screen flex-col items-center justify-center gap-6 bg-gradient-to-t from-primary-900 via-primary-200 to-primary-900 py-5">
       {/* Logo Section */}
       <div
         style={{
-          width: `${titleSize}%`,
+          // Cap by viewport height so the teams and room code stay on screen on a 16:9 TV
+          width: `min(${titleSize}%, 95vh)`,
           transition: "width 2s",
         }}
         className="inline-block align-middle"

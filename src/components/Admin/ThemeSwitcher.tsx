@@ -16,9 +16,14 @@ export default function ThemeSwitcher({ game, setGame, send }: ThemeSwitcherProp
 
   const availableThemes = {
     default: {
+      bgcolor: "#070B24",
+      fgcolor: "text-white",
+      title: "showtime",
+    },
+    classic: {
       bgcolor: "white",
       fgcolor: "text-black",
-      title: "default",
+      title: "classic",
     },
     darkTheme: {
       bgcolor: "#18181B",

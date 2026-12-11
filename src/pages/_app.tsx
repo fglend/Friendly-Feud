@@ -1,4 +1,5 @@
 import "../global.css";
+import AmbientBackground from "@/components/AmbientBackground";
 import ThemeProvider from "@/components/ThemeProvider";
 import ToasterWithTheme from "@/components/ToasterWithTheme";
 import Head from "next/head";
@@ -31,7 +32,7 @@ export default function MyApp({ Component, pageProps }: MyAppProps) {
         <link rel="manifest" href="/favicon/manifest.json" />
 
         {/* Theme Colors */}
-        <meta name="theme-color" content="#c94343" />
+        <meta name="theme-color" content="#070B24" />
         <meta name="apple-mobile-web-app-title" content="FriFeud" />
         <meta name="application-name" content="Friendly Feud" />
         {/* Prevent unloaded theme on page refresh causing white flash if dark theme */}
@@ -46,6 +47,7 @@ export default function MyApp({ Component, pageProps }: MyAppProps) {
         }}
       />
       <ThemeProvider>
+        <AmbientBackground />
         <div>
           <ToasterWithTheme />
         </div>

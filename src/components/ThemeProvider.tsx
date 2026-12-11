@@ -20,6 +20,7 @@ const ThemeProvider = ({ children }: ThemeProviderProps) => {
       defaultTheme="default"
       value={{
         default: "default",
+        classic: "classic",
         darkTheme: "darkTheme",
         slate: "slate",
         educational: "educational",

@@ -18,13 +18,13 @@ function Answers({ round, finalRoundNumber }: AnswersProps) {
       }}
     >
       <div
-        className="shrink grow items-center rounded bg-fastm-holder p-5 text-center  font-extrabold uppercase"
+        className="shrink grow items-center rounded-xl bg-gradient-to-b from-primary-700 to-primary-900 px-5 py-4 text-center font-display font-extrabold uppercase tracking-wide"
         style={{ minHeight: 70, minWidth: 0 }}
       >
         {x.revealed && (
           <p
             id={`finalRound${finalRoundNumber}Answer${i}Text`}
-            className="text-2xl"
+            className="text-3xl"
             style={{
               whiteSpace: "nowrap",
               overflow: "hidden",
@@ -36,9 +36,9 @@ function Answers({ round, finalRoundNumber }: AnswersProps) {
           </p>
         )}
       </div>
-      <div className="flex w-16 items-center justify-center rounded bg-fastm-holder font-extrabold uppercase">
+      <div className="flex w-20 items-center justify-center rounded-xl bg-gradient-to-b from-warning-300 to-warning-500 font-display font-black uppercase text-primary-900">
         {x.revealed && (
-          <p id={`finalRound${finalRoundNumber}PointsTotalText`} className="text-2xl">
+          <p id={`finalRound${finalRoundNumber}PointsTotalText`} className="text-3xl">
             {t("number", { count: x.points })}
           </p>
         )}
@@ -67,33 +67,43 @@ export default function FinalPage({ game, timer }: FinalPageProps) {
   return (
     <div>
       <div className="my-10 text-center">
-        <p id="finalRoundTitle" className="text-3xl text-foreground">
+        <p
+          id="finalRoundTitle"
+          className="font-display text-5xl font-black uppercase tracking-wide text-foreground"
+          style={{ textShadow: "0 2px 12px rgb(0 0 0 / 0.35)" }}
+        >
           {game.settings.final_round_title || t("Fast Money")}
         </p>
       </div>
-      <div className="grid gap-3 rounded-3xl border-8 border-fastm-holder bg-fastm-background p-5 text-fastm-text lg:grid-flow-col">
+      <div className="board grid gap-3 text-fastm-text lg:grid-flow-col">
         {!game.hide_first_round && (
           <div className="grid gap-3 lg:grid-flow-row">
             <Answers finalRoundNumber={1} round={game.final_round} />
           </div>
         )}
-        <div className="rounded-3xl border-4 border-warning-500 bg-warning-500 lg:hidden" />
+        <div className="h-1 rounded-full bg-warning-500 lg:hidden" />
         {game.is_final_second && (
           <div className="grid gap-3 lg:grid-flow-row">
             <Answers finalRoundNumber={2} round={game.final_round_2} />
           </div>
         )}
       </div>
-      <div className="my-3 flex flex-row items-center justify-evenly align-middle">
+      <div className="my-6 flex flex-row items-center justify-evenly align-middle">
         {/* Timer */}
-        <div className="inline-block rounded bg-fastm-holder p-2">
-          <p id="finalRoundTimerLabel" className="text-3xl font-bold uppercase text-fastm-text">
+        <div className="glass inline-block rounded-2xl px-5 py-3">
+          <p
+            id="finalRoundTimerLabel"
+            className="font-display text-4xl font-bold uppercase tracking-wide text-foreground"
+          >
             {t("timer")} &nbsp;&nbsp;<span id="finalRoundTimerValue">{t("number", { count: timer })}</span>
           </p>
         </div>
         {/* Total */}
-        <div className="inline-block rounded bg-fastm-holder p-2">
-          <p id="finalRoundTotalPointsText" className="text-3xl font-bold uppercase text-fastm-text">
+        <div className="glass inline-block rounded-2xl px-5 py-3">
+          <p
+            id="finalRoundTotalPointsText"
+            className="font-display text-4xl font-bold uppercase tracking-wide text-foreground"
+          >
             {t("total")} &nbsp;&nbsp;{t("number", { count: total })}
           </p>
         </div>
@@ -102,7 +112,11 @@ export default function FinalPage({ game, timer }: FinalPageProps) {
       {/* WIN TEXT */}
       <div className="text-center">
         {total >= 200 ? (
-          <p id="finalRoundWinText" className="text-5xl text-success-900">
+          <p
+            id="finalRoundWinText"
+            className="font-display text-7xl font-black uppercase text-warning-500"
+            style={{ textShadow: "0 0 30px rgb(255 200 61 / 0.6)" }}
+          >
             {t("win")}
           </p>
         ) : null}

@@ -1,4 +1,3 @@
-import { getWebSocketUrl } from "@/lib/utils";
 import BuzzerPopup from "@/components/BuzzerPopup";
 import FinalPage from "@/components/FinalPage";
 import QuestionBoard from "@/components/QuestionBoard";
@@ -6,6 +5,7 @@ import Round from "@/components/Round";
 import TeamName from "@/components/TeamName";
 import TitlePage from "@/components/Title/TitlePage";
 import { ERROR_CODES } from "@/i18n/errorCodes";
+import { getWebSocketUrl } from "@/lib/utils";
 import { BuzzedState, Game, WSEvent } from "@/types/game";
 // @ts-expect-error: not sure if cookie-cutter is typed
 import cookieCutter from "cookie-cutter";
@@ -290,7 +290,7 @@ export default function GamePage() {
         {!isHost ? (
           <div className="absolute flex w-screen flex-col items-end">
             <button
-              className="m-1 rounded-lg bg-secondary-500 p-2 font-bold uppercase shadow-md hover:bg-secondary-200"
+              className="press m-2 rounded-full border border-white/20 bg-secondary-500/80 px-4 py-2 font-bold uppercase text-foreground"
               id="quitButton"
               onClick={() => {
                 cookieCutter.set("session", "");

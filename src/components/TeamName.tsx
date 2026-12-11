@@ -14,12 +14,15 @@ export default function TeamName({ team, game }: TeamNameProps) {
         minWidth: 0,
       }}
     >
-      <div className="bg-gradient-to-tr from-primary-900 to-primary-500">
+      <div
+        className="rounded-2xl border border-white/15 bg-gradient-to-b from-primary-500 to-primary-900"
+        style={{ boxShadow: "inset 0 1px 0 rgb(255 255 255 / 0.25), 0 14px 30px -14px rgb(0 0 0 / 0.7)" }}
+      >
         <p
           id={`team${team}TeamName`}
-          className="p-5 uppercase text-white"
+          className="px-6 py-4 font-display uppercase tracking-wide text-white"
           style={{
-            fontWeight: 600,
+            fontWeight: 700,
             whiteSpace: "nowrap",
             overflow: "hidden",
             textOverflow: "ellipsis",

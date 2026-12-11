@@ -28,7 +28,7 @@ const LinkItem = ({ href, label, icon, external = false }: LinkItemProps) => {
 
 export default function Footer() {
   return (
-    <div className="absolute bottom-0 left-0 min-w-full bg-background">
+    <div className="absolute bottom-0 left-0 min-w-full">
       <hr />
       <div className="flex flex-row items-center justify-evenly py-3">
         <LinkItem

@@ -159,7 +159,7 @@ export default function BuzzerPage({ ws, game, id, setGame, room, setTeam, team 
         </div>
         <button
           id="quitButton"
-          className="text-1xl z-50 w-24 self-end rounded-lg bg-secondary-900 p-2 font-bold uppercase shadow-md hover:bg-secondary-300"
+          className="press z-50 w-24 self-end rounded-full border border-white/20 bg-secondary-500/80 px-3 py-2 font-bold uppercase text-foreground"
           onClick={() => {
             send({ action: "quit" });
           }}
@@ -175,22 +175,25 @@ export default function BuzzerPage({ ws, game, id, setGame, room, setTeam, team 
                 {/* Buzzer Section TODO replace with function*/}
                 <div className="w-full text-center">
                   {buzzed || game.buzzed.map((a) => a.id).includes(id) ? (
-                    <Image
-                      className="inline-block w-1/2"
-                      id="buzzerButtonPressed"
-                      width={500}
-                      height={200}
-                      alt="Buzzer Button"
-                      src="/buzzed.svg"
-                    />
+                    <div className="relative mx-auto inline-block w-1/2 max-w-xs opacity-70 grayscale-[30%]">
+                      <Image
+                        className="inline-block w-full"
+                        id="buzzerButtonPressed"
+                        width={500}
+                        height={200}
+                        alt="Buzzer Button"
+                        src="/buzzed.svg"
+                      />
+                    </div>
                   ) : (
-                    <Image
-                      id="buzzerButton"
-                      width={500}
-                      height={200}
-                      className="inline-block w-1/2 cursor-pointer"
+                    <button
+                      type="button"
+                      aria-label="Buzz"
+                      className="press relative mx-auto inline-block w-1/2 max-w-xs touch-manipulation rounded-full active:scale-90"
                       onClick={() => {
                         send({ action: "buzz", id: id });
+                        // Short vibration on phones that support it
+                        navigator.vibrate?.(60);
                         // Play sound based on settings
                         if (game.settings.player_buzzer_sound) {
                           if (!game.settings.first_buzzer_sound_only || game.buzzed.length === 0) {
@@ -198,11 +201,19 @@ export default function BuzzerPage({ ws, game, id, setGame, room, setTeam, team 
                           }
                         }
                       }}
-                      src="/buzz.svg"
-                      alt="Buzzer Button Pressed"
-                    />
+                    >
+                      <span className="buzzer-ring" aria-hidden="true" />
+                      <Image
+                        id="buzzerButton"
+                        width={500}
+                        height={200}
+                        className="relative inline-block w-full cursor-pointer drop-shadow-[0_12px_30px_rgba(255,59,78,0.55)]"
+                        src="/buzz.svg"
+                        alt="Buzzer Button Pressed"
+                      />
+                    </button>
                   )}
-                  <p className="p-2 italic text-secondary-900">{t("buzzer is reset between rounds")}</p>
+                  <p className="p-3 text-secondary-900">{t("buzzer is reset between rounds")}</p>
                 </div>
                 {/* END Buzzer Section TODO replace with function*/}
                 <div className="flex min-w-full flex-row justify-between space-x-3">
@@ -212,7 +223,7 @@ export default function BuzzerPage({ ws, game, id, setGame, room, setTeam, team 
                 <div className="">
                   <QuestionBoard round={game.rounds[game.round]} />
                 </div>
-                <div className="w-full grow space-y-2 rounded border-4 text-center">
+                <div className="glass w-full grow space-y-2 rounded-2xl p-3 text-center">
                   <div className="flex flex-col">
                     {game.buzzed.map((x, i) => {
                       const player = game.registeredPlayers[x.id];
@@ -304,7 +315,7 @@ export default function BuzzerPage({ ws, game, id, setGame, room, setTeam, team 
                   <TitleLogo insert={game.title_text} />
                 )}
                 <div className="flex flex-row justify-center">
-                  <h1 className="text-3xl text-foreground">
+                  <h1 className="font-display text-4xl font-bold text-foreground">
                     {t("team")}:{" "}
                     {team != null ? getTeamDisplayName(game.teams[team].name, team, t) : t("pick your team")}
                   </h1>
@@ -312,8 +323,10 @@ export default function BuzzerPage({ ws, game, id, setGame, room, setTeam, team 
                 <div className="grid grid-cols-2 gap-4">
                   <button
                     id="joinTeam1"
-                    className={`rounded-md bg-primary-200 p-5 hover:shadow-md ${
-                      team === 0 ? "border-2 border-sky-600" : ""
+                    className={`press rounded-2xl p-6 font-display text-3xl font-bold uppercase tracking-wide text-white ${
+                      team === 0
+                        ? "bg-gradient-to-b from-primary-300 to-primary-500 ring-4 ring-warning-500"
+                        : "bg-gradient-to-b from-primary-500 to-primary-900"
                     }`}
                     onClick={() => {
                       setTeam(0);
@@ -324,8 +337,10 @@ export default function BuzzerPage({ ws, game, id, setGame, room, setTeam, team 
 
                   <button
                     id="joinTeam2"
-                    className={`rounded-md bg-primary-200 p-5 hover:shadow-md ${
-                      team === 1 ? "border-2 border-sky-600" : ""
+                    className={`press rounded-2xl p-6 font-display text-3xl font-bold uppercase tracking-wide text-white ${
+                      team === 1
+                        ? "bg-gradient-to-b from-primary-300 to-primary-500 ring-4 ring-warning-500"
+                        : "bg-gradient-to-b from-primary-500 to-primary-900"
                     }`}
                     onClick={() => {
                       setTeam(1);
@@ -338,8 +353,10 @@ export default function BuzzerPage({ ws, game, id, setGame, room, setTeam, team 
                   <button
                     id="registerBuzzerButton"
                     disabled={team === null}
-                    className={`rounded-md bg-success-200 px-16 py-8 font-bold uppercase hover:shadow-md ${
-                      team === null ? "cursor-not-allowed opacity-50 hover:shadow-none" : ""
+                    className={`press rounded-2xl bg-gradient-to-b from-warning-300 to-warning-500 px-16 py-6 font-display text-3xl font-black uppercase tracking-wide text-primary-900 ${
+                      team === null
+                        ? "cursor-not-allowed opacity-40"
+                        : "shadow-[0_10px_30px_-10px_rgba(255,200,61,0.8)]"
                     }`}
                     onClick={() => {
                       if (team != null) {
@@ -357,7 +374,7 @@ export default function BuzzerPage({ ws, game, id, setGame, room, setTeam, team 
                     <Link href="/game">
                       <button
                         id="openGameWindowButton"
-                        className="rounded-md bg-secondary-300 px-8 py-4 hover:shadow-md"
+                        className="press rounded-2xl border-2 border-white/20 px-6 py-3 text-foreground"
                         onClick={() => {
                           send({ action: "registerspectator" });
                         }}
@@ -370,7 +387,7 @@ export default function BuzzerPage({ ws, game, id, setGame, room, setTeam, team 
                     <Link href={`/buzzers?room=${game.room}`}>
                       <button
                         id="hostBuzzersWindowButton"
-                        className="rounded-md bg-secondary-300 px-8 py-4 hover:shadow-md"
+                        className="press rounded-2xl border-2 border-white/20 px-6 py-3 text-foreground"
                         onClick={() => {
                           send({ action: "registerspectator" });
                         }}
