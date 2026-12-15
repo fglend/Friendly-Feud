@@ -1,0 +1,320 @@
+{
+  "rounds": [
+    {
+      "question": "Magbigay ng regalong ayaw mong matanggap sa exchange gift.",
+      "answers": [
+        {
+          "ans": "Mug / Baso",
+          "pnt": 42
+        },
+        {
+          "ans": "Picture frame / Photo album",
+          "pnt": 19
+        },
+        {
+          "ans": "Towel / Panyo",
+          "pnt": 12
+        },
+        {
+          "ans": "Wala, okay lang lahat",
+          "pnt": 9
+        },
+        {
+          "ans": "Sabon / Scented candle",
+          "pnt": 7
+        },
+        {
+          "ans": "Ballpen / Office supplies",
+          "pnt": 5
+        },
+        {
+          "ans": "Orasan",
+          "pnt": 3
+        },
+        {
+          "ans": "Pagkain / Chocolate",
+          "pnt": 3
+        }
+      ],
+      "multiply": 1
+    },
+    {
+      "question": "Ano ang una mong binibili pagkatanggap ng suweldo?",
+      "answers": [
+        {
+          "ans": "Pagkain / Ulam",
+          "pnt": 55
+        },
+        {
+          "ans": "Grocery",
+          "pnt": 23
+        },
+        {
+          "ans": "Bayad sa bills / utang",
+          "pnt": 12
+        },
+        {
+          "ans": "Pasalubong sa pamilya",
+          "pnt": 6
+        },
+        {
+          "ans": "Gatas / Diaper ng anak",
+          "pnt": 4
+        }
+      ],
+      "multiply": 1
+    },
+    {
+      "question": "Magbigay ng kantang pamasko na laging naririnig sa opisina.",
+      "answers": [
+        {
+          "ans": "Christmas in Our Hearts",
+          "pnt": 22
+        },
+        {
+          "ans": "All I Want for Christmas Is You",
+          "pnt": 21
+        },
+        {
+          "ans": "Jingle Bells",
+          "pnt": 19
+        },
+        {
+          "ans": "Star ng Pasko",
+          "pnt": 13
+        },
+        {
+          "ans": "Christmas Bonus",
+          "pnt": 7
+        },
+        {
+          "ans": "We Wish You a Merry Christmas",
+          "pnt": 6
+        },
+        {
+          "ans": "Pasko Na Naman",
+          "pnt": 6
+        },
+        {
+          "ans": "Sana Ngayong Pasko",
+          "pnt": 6
+        }
+      ],
+      "multiply": 1
+    },
+    {
+      "question": "Ano ang rason kung bakit nagre-resign ang isang empleyado?",
+      "answers": [
+        {
+          "ans": "Toxic na environment / katrabaho",
+          "pnt": 51
+        },
+        {
+          "ans": "Mababang sweldo / Mas mataas na offer",
+          "pnt": 22
+        },
+        {
+          "ans": "Walang career growth",
+          "pnt": 14
+        },
+        {
+          "ans": "Hindi na masaya",
+          "pnt": 7
+        },
+        {
+          "ans": "Magnenegosyo / Yumaman",
+          "pnt": 6
+        }
+      ],
+      "multiply": 1
+    },
+    {
+      "question": "Ano ang kalimitang dahilan kung bakit nale-late ang isang empleyado?",
+      "answers": [
+        {
+          "ans": "Traffic / Ulan",
+          "pnt": 64
+        },
+        {
+          "ans": "Puyat / Late nagising",
+          "pnt": 20
+        },
+        {
+          "ans": "Gawaing bahay / Pamilya",
+          "pnt": 7
+        },
+        {
+          "ans": "Tinatamad",
+          "pnt": 6
+        },
+        {
+          "ans": "Mabagal kumilos",
+          "pnt": 3
+        }
+      ],
+      "multiply": 1
+    },
+    {
+      "question": "Ano ang ginagawa mo tuwing petsa de peligro?",
+      "answers": [
+        {
+          "ans": "Nagtitipid",
+          "pnt": 52
+        },
+        {
+          "ans": "Nagdadasal",
+          "pnt": 16
+        },
+        {
+          "ans": "Nangungutang",
+          "pnt": 16
+        },
+        {
+          "ans": "Nagda-diet",
+          "pnt": 10
+        },
+        {
+          "ans": "Natutulala / Natutulog",
+          "pnt": 6
+        }
+      ],
+      "multiply": 2
+    },
+    {
+      "question": "Magbigay ng larong madalas laruin sa Christmas party.",
+      "answers": [
+        {
+          "ans": "Bring Me",
+          "pnt": 31
+        },
+        {
+          "ans": "Trip to Jerusalem",
+          "pnt": 22
+        },
+        {
+          "ans": "Pinoy Henyo",
+          "pnt": 13
+        },
+        {
+          "ans": "Bingo",
+          "pnt": 10
+        },
+        {
+          "ans": "Hep Hep Hooray",
+          "pnt": 8
+        },
+        {
+          "ans": "Stop Dance / Paper Dance",
+          "pnt": 6
+        },
+        {
+          "ans": "Raffle",
+          "pnt": 5
+        },
+        {
+          "ans": "Relay",
+          "pnt": 5
+        }
+      ],
+      "multiply": 2
+    },
+    {
+      "question": "Anong regalo ang gusto mong matanggap ngayong Pasko?",
+      "answers": [
+        {
+          "ans": "Pera / Cash",
+          "pnt": 58
+        },
+        {
+          "ans": "PS5 / Gadgets",
+          "pnt": 10
+        },
+        {
+          "ans": "Peace of mind",
+          "pnt": 10
+        },
+        {
+          "ans": "Promotion / Permanent item",
+          "pnt": 8
+        },
+        {
+          "ans": "Bahay / Sasakyan",
+          "pnt": 5
+        },
+        {
+          "ans": "Sapatos",
+          "pnt": 3
+        },
+        {
+          "ans": "Bakasyon / Travel",
+          "pnt": 3
+        },
+        {
+          "ans": "Good health",
+          "pnt": 3
+        }
+      ],
+      "multiply": 2
+    },
+    {
+      "question": "Ano ang paborito mong inumin?",
+      "answers": [
+        {
+          "ans": "Tubig / Water",
+          "pnt": 40
+        },
+        {
+          "ans": "Kape / Coffee",
+          "pnt": 19
+        },
+        {
+          "ans": "Juice / Shake",
+          "pnt": 16
+        },
+        {
+          "ans": "Coke / Softdrinks",
+          "pnt": 15
+        },
+        {
+          "ans": "Alak",
+          "pnt": 5
+        },
+        {
+          "ans": "Chocolate / Milk",
+          "pnt": 5
+        }
+      ],
+      "multiply": 3
+    },
+    {
+      "question": "Paano mo malalaman na good mood ang boss?",
+      "answers": [
+        {
+          "ans": "Nakangiti",
+          "pnt": 35
+        },
+        {
+          "ans": "Nanlilibre / Nagpapameryenda",
+          "pnt": 23
+        },
+        {
+          "ans": "Nakikipagkwentuhan",
+          "pnt": 17
+        },
+        {
+          "ans": "Bumabati ng good morning",
+          "pnt": 10
+        },
+        {
+          "ans": "Tumatawa",
+          "pnt": 8
+        },
+        {
+          "ans": "Kumakanta / Sumisipol",
+          "pnt": 7
+        }
+      ],
+      "multiply": 3
+    }
+  ]
+}

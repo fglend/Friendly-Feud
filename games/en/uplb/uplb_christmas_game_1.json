@@ -1,0 +1,360 @@
+{
+  "rounds": [
+    {
+      "question": "Magbigay ng linyang madalas marinig sa online meeting.",
+      "answers": [
+        {
+          "ans": "Rinig niyo po ba ako?",
+          "pnt": 43
+        },
+        {
+          "ans": "Good morning po",
+          "pnt": 23
+        },
+        {
+          "ans": "May tanong pa po ba?",
+          "pnt": 7
+        },
+        {
+          "ans": "Naka-mute po kayo",
+          "pnt": 7
+        },
+        {
+          "ans": "Noted po",
+          "pnt": 6
+        },
+        {
+          "ans": "Photo op / Open your cam",
+          "pnt": 6
+        },
+        {
+          "ans": "Attendance link",
+          "pnt": 4
+        },
+        {
+          "ans": "Kita niyo ba screen ko?",
+          "pnt": 4
+        }
+      ],
+      "multiply": 1
+    },
+    {
+      "question": "Ano ang sinasakyan mo papasok sa trabaho?",
+      "answers": [
+        {
+          "ans": "Motor",
+          "pnt": 35
+        },
+        {
+          "ans": "Jeep",
+          "pnt": 32
+        },
+        {
+          "ans": "Kotse / SUV",
+          "pnt": 18
+        },
+        {
+          "ans": "E-bike",
+          "pnt": 6
+        },
+        {
+          "ans": "Tricycle",
+          "pnt": 3
+        },
+        {
+          "ans": "Service / Shuttle",
+          "pnt": 3
+        },
+        {
+          "ans": "Naglalakad",
+          "pnt": 3
+        }
+      ],
+      "multiply": 1
+    },
+    {
+      "question": "Ano ang laging sira sa opisina?",
+      "answers": [
+        {
+          "ans": "Printer",
+          "pnt": 45
+        },
+        {
+          "ans": "Ulo ng katrabaho",
+          "pnt": 13
+        },
+        {
+          "ans": "Aircon",
+          "pnt": 13
+        },
+        {
+          "ans": "Upuan",
+          "pnt": 11
+        },
+        {
+          "ans": "Internet / WiFi",
+          "pnt": 7
+        },
+        {
+          "ans": "Computer / Keyboard",
+          "pnt": 5
+        },
+        {
+          "ans": "Ilaw / Bulb",
+          "pnt": 3
+        },
+        {
+          "ans": "Stapler",
+          "pnt": 3
+        }
+      ],
+      "multiply": 1
+    },
+    {
+      "question": "Ano ang unang ginagawa mo pagdating sa opisina?",
+      "answers": [
+        {
+          "ans": "Mag-time in / TKS",
+          "pnt": 48
+        },
+        {
+          "ans": "Buksan ang computer",
+          "pnt": 20
+        },
+        {
+          "ans": "Magkape / Mag-almusal",
+          "pnt": 12
+        },
+        {
+          "ans": "Maglinis ng mesa",
+          "pnt": 9
+        },
+        {
+          "ans": "Makipagkwentuhan",
+          "pnt": 5
+        },
+        {
+          "ans": "Umupo",
+          "pnt": 3
+        },
+        {
+          "ans": "Mag-check ng email",
+          "pnt": 3
+        }
+      ],
+      "multiply": 1
+    },
+    {
+      "question": "Ano ang pinakahihintay mo sa Christmas party?",
+      "answers": [
+        {
+          "ans": "Raffle",
+          "pnt": 45
+        },
+        {
+          "ans": "Pagkain / Kainan",
+          "pnt": 18
+        },
+        {
+          "ans": "Exchange gift / Regalo",
+          "pnt": 15
+        },
+        {
+          "ans": "Bonus / Christmas package",
+          "pnt": 9
+        },
+        {
+          "ans": "Uwian",
+          "pnt": 7
+        },
+        {
+          "ans": "Palaro / Bonding",
+          "pnt": 6
+        }
+      ],
+      "multiply": 1
+    },
+    {
+      "question": "Ano ang madalas sabihin ng boss?",
+      "answers": [
+        {
+          "ans": "Kamusta?",
+          "pnt": 24
+        },
+        {
+          "ans": "May update na ba?",
+          "pnt": 16
+        },
+        {
+          "ans": "Good job!",
+          "pnt": 15
+        },
+        {
+          "ans": "Kailan ang deadline?",
+          "pnt": 11
+        },
+        {
+          "ans": "Nasaan si...?",
+          "pnt": 9
+        },
+        {
+          "ans": "May meeting tayo",
+          "pnt": 9
+        },
+        {
+          "ans": "Good morning / Hello",
+          "pnt": 9
+        },
+        {
+          "ans": "Pakisuyo / Please",
+          "pnt": 7
+        }
+      ],
+      "multiply": 2
+    },
+    {
+      "question": "Ano ang ginagawa mo kapag sobrang haba ng meeting?",
+      "answers": [
+        {
+          "ans": "Nagse-cellphone / Reels",
+          "pnt": 31
+        },
+        {
+          "ans": "Nagsi-CR / Lumalabas",
+          "pnt": 14
+        },
+        {
+          "ans": "Nagkakape",
+          "pnt": 14
+        },
+        {
+          "ans": "Gumagawa ng ibang trabaho",
+          "pnt": 12
+        },
+        {
+          "ans": "Natutulala / Natutulog",
+          "pnt": 11
+        },
+        {
+          "ans": "Nagdo-doodle / Nagsusulat",
+          "pnt": 8
+        },
+        {
+          "ans": "Nakikipagkwentuhan sa katabi",
+          "pnt": 5
+        },
+        {
+          "ans": "Off camera",
+          "pnt": 5
+        }
+      ],
+      "multiply": 2
+    },
+    {
+      "question": "Ano sa tingin mo ang nagmo-motivate sa isang empleyado?",
+      "answers": [
+        {
+          "ans": "Sweldo / Pera",
+          "pnt": 52
+        },
+        {
+          "ans": "Bonus / Incentives",
+          "pnt": 19
+        },
+        {
+          "ans": "Magandang samahan sa trabaho",
+          "pnt": 10
+        },
+        {
+          "ans": "Mabuting boss",
+          "pnt": 6
+        },
+        {
+          "ans": "Promotion / Career growth",
+          "pnt": 4
+        },
+        {
+          "ans": "Benefits",
+          "pnt": 3
+        },
+        {
+          "ans": "Pamilya",
+          "pnt": 3
+        },
+        {
+          "ans": "Recognition / Papuri",
+          "pnt": 3
+        }
+      ],
+      "multiply": 2
+    },
+    {
+      "question": "Ano ang kalimitang inihahaing meryenda sa meeting?",
+      "answers": [
+        {
+          "ans": "Pansit",
+          "pnt": 44
+        },
+        {
+          "ans": "Sandwich / Tinapay",
+          "pnt": 19
+        },
+        {
+          "ans": "Kape",
+          "pnt": 9
+        },
+        {
+          "ans": "Pasta / Spaghetti",
+          "pnt": 8
+        },
+        {
+          "ans": "Mamon",
+          "pnt": 7
+        },
+        {
+          "ans": "Biscuit",
+          "pnt": 6
+        },
+        {
+          "ans": "Burger",
+          "pnt": 4
+        },
+        {
+          "ans": "Pizza",
+          "pnt": 3
+        }
+      ],
+      "multiply": 3
+    },
+    {
+      "question": "Saan ka kumakain kapag bagong suweldo?",
+      "answers": [
+        {
+          "ans": "Sa bahay",
+          "pnt": 46
+        },
+        {
+          "ans": "Jollibee / Fastfood",
+          "pnt": 19
+        },
+        {
+          "ans": "Samgyupan / Korean",
+          "pnt": 13
+        },
+        {
+          "ans": "Restaurant / Café",
+          "pnt": 13
+        },
+        {
+          "ans": "Sa opisina",
+          "pnt": 6
+        },
+        {
+          "ans": "Mang Inasal / Joe's Inasal",
+          "pnt": 3
+        }
+      ],
+      "multiply": 3
+    }
+  ]
+}

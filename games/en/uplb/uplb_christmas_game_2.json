@@ -1,0 +1,328 @@
+{
+  "rounds": [
+    {
+      "question": "Ano ang sinasabi mo sa boss kapag hindi pa tapos ang report mo?",
+      "answers": [
+        {
+          "ans": "Malapit na pong matapos",
+          "pnt": 34
+        },
+        {
+          "ans": "Wait lang po / To follow",
+          "pnt": 20
+        },
+        {
+          "ans": "Pa-extend po",
+          "pnt": 12
+        },
+        {
+          "ans": "Busy po / Ang dami pong ginagawa",
+          "pnt": 12
+        },
+        {
+          "ans": "Hindi pa po tapos",
+          "pnt": 6
+        },
+        {
+          "ans": "Sorry po",
+          "pnt": 6
+        },
+        {
+          "ans": "Nag-hang ang PC",
+          "pnt": 5
+        },
+        {
+          "ans": "May hinihintay pang data",
+          "pnt": 5
+        }
+      ],
+      "multiply": 1
+    },
+    {
+      "question": "Paano mo masasabing toxic ang isang empleyado?",
+      "answers": [
+        {
+          "ans": "Mareklamo / Negative",
+          "pnt": 21
+        },
+        {
+          "ans": "Bida-bida / Feeling boss",
+          "pnt": 18
+        },
+        {
+          "ans": "Laging galit / Masungit",
+          "pnt": 16
+        },
+        {
+          "ans": "Masilip sa trabaho ng iba",
+          "pnt": 16
+        },
+        {
+          "ans": "Chismosa / Naninira",
+          "pnt": 14
+        },
+        {
+          "ans": "Tamad",
+          "pnt": 10
+        },
+        {
+          "ans": "Palautos",
+          "pnt": 5
+        }
+      ],
+      "multiply": 1
+    },
+    {
+      "question": "Magkano ang ibibigay mo sa iyong inaanak?",
+      "answers": [
+        {
+          "ans": "₱100",
+          "pnt": 27
+        },
+        {
+          "ans": "₱500",
+          "pnt": 26
+        },
+        {
+          "ans": "₱300",
+          "pnt": 15
+        },
+        {
+          "ans": "₱50",
+          "pnt": 10
+        },
+        {
+          "ans": "₱20",
+          "pnt": 10
+        },
+        {
+          "ans": "₱200",
+          "pnt": 6
+        },
+        {
+          "ans": "₱250",
+          "pnt": 3
+        },
+        {
+          "ans": "₱1000",
+          "pnt": 3
+        }
+      ],
+      "multiply": 1
+    },
+    {
+      "question": "Magbigay ng dahilan kung bakit nag-o-overtime ang isang empleyado.",
+      "answers": [
+        {
+          "ans": "Tambak ang trabaho",
+          "pnt": 30
+        },
+        {
+          "ans": "May deadline",
+          "pnt": 30
+        },
+        {
+          "ans": "Hindi pa tapos ang trabaho",
+          "pnt": 18
+        },
+        {
+          "ans": "Para sa OT pay / Extra pera",
+          "pnt": 6
+        },
+        {
+          "ans": "Late pumasok / Tamad",
+          "pnt": 6
+        },
+        {
+          "ans": "Iwas traffic / Ayaw pa umuwi",
+          "pnt": 5
+        },
+        {
+          "ans": "May event",
+          "pnt": 5
+        }
+      ],
+      "multiply": 1
+    },
+    {
+      "question": "Magbigay ng pagkaing inihahanda tuwing Pasko.",
+      "answers": [
+        {
+          "ans": "Ham / Hamon",
+          "pnt": 36
+        },
+        {
+          "ans": "Spaghetti / Pasta",
+          "pnt": 33
+        },
+        {
+          "ans": "Lechon",
+          "pnt": 9
+        },
+        {
+          "ans": "Salad / Float",
+          "pnt": 7
+        },
+        {
+          "ans": "Fried chicken / Hotdog",
+          "pnt": 4
+        },
+        {
+          "ans": "Pansit",
+          "pnt": 4
+        },
+        {
+          "ans": "Lumpiang Shanghai",
+          "pnt": 4
+        },
+        {
+          "ans": "Queso de bola / Cake",
+          "pnt": 3
+        }
+      ],
+      "multiply": 1
+    },
+    {
+      "question": "Ano ang palusot mo kapag hindi ka nakapag-time in?",
+      "answers": [
+        {
+          "ans": "Nakalimutan",
+          "pnt": 59
+        },
+        {
+          "ans": "Walang internet",
+          "pnt": 21
+        },
+        {
+          "ans": "Sira ang TKS / Biometrics",
+          "pnt": 9
+        },
+        {
+          "ans": "Walang palusot, laging on time",
+          "pnt": 7
+        },
+        {
+          "ans": "Traffic / Ulan",
+          "pnt": 4
+        }
+      ],
+      "multiply": 2
+    },
+    {
+      "question": "Taga-saan ka?",
+      "answers": [
+        {
+          "ans": "Los Baños",
+          "pnt": 55
+        },
+        {
+          "ans": "Bay",
+          "pnt": 21
+        },
+        {
+          "ans": "Calamba",
+          "pnt": 8
+        },
+        {
+          "ans": "Laguna",
+          "pnt": 8
+        },
+        {
+          "ans": "San Pablo",
+          "pnt": 5
+        },
+        {
+          "ans": "Calauan",
+          "pnt": 3
+        }
+      ],
+      "multiply": 2
+    },
+    {
+      "question": "Ano ang regalong madalas ibigay tuwing Pasko?",
+      "answers": [
+        {
+          "ans": "Pera / Cash",
+          "pnt": 34
+        },
+        {
+          "ans": "Mug / Baso",
+          "pnt": 25
+        },
+        {
+          "ans": "Pagkain / Ham",
+          "pnt": 13
+        },
+        {
+          "ans": "Damit / Medyas",
+          "pnt": 11
+        },
+        {
+          "ans": "Towel / Panyo",
+          "pnt": 9
+        },
+        {
+          "ans": "Laruan / Stuff toy",
+          "pnt": 5
+        },
+        {
+          "ans": "Gadgets / Power bank",
+          "pnt": 3
+        }
+      ],
+      "multiply": 2
+    },
+    {
+      "question": "Ano ang kalimitang dahilan kung bakit absent ang isang empleyado?",
+      "answers": [
+        {
+          "ans": "May sakit",
+          "pnt": 63
+        },
+        {
+          "ans": "Tinatamad",
+          "pnt": 18
+        },
+        {
+          "ans": "May personal na lakad / Travel",
+          "pnt": 10
+        },
+        {
+          "ans": "May sakit ang anak / Pamilya",
+          "pnt": 6
+        },
+        {
+          "ans": "Pagod",
+          "pnt": 3
+        }
+      ],
+      "multiply": 3
+    },
+    {
+      "question": "Magbigay ng bagay na laging nawawala sa opisina.",
+      "answers": [
+        {
+          "ans": "Ballpen",
+          "pnt": 75
+        },
+        {
+          "ans": "Stapler",
+          "pnt": 11
+        },
+        {
+          "ans": "Katrabaho",
+          "pnt": 6
+        },
+        {
+          "ans": "Gunting",
+          "pnt": 5
+        },
+        {
+          "ans": "Tissue",
+          "pnt": 3
+        }
+      ],
+      "multiply": 3
+    }
+  ]
+}
