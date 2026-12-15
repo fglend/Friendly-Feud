@@ -144,7 +144,7 @@
 /* Answer tiles flip over like physical panels when revealed */
 .tile {
   perspective: 900px;
-  min-height: clamp(58px, 8.5vh, 96px);
+  min-height: clamp(44px, 8vh, 96px);
 }
 .tile-inner {
   position: relative;

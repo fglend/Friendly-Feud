@@ -2,7 +2,6 @@ import BuzzerPopup from "@/components/BuzzerPopup";
 import FinalPage from "@/components/FinalPage";
 import QuestionBoard from "@/components/QuestionBoard";
 import Round from "@/components/Round";
-import TeamName from "@/components/TeamName";
 import TitlePage from "@/components/Title/TitlePage";
 import { ERROR_CODES } from "@/i18n/errorCodes";
 import { suspenseMusic } from "@/lib/suspenseMusic";
@@ -27,11 +26,14 @@ export default function GamePage() {
   const [buzzed, setBuzzed] = useState<BuzzedState>({});
   // True once the host reveals an answer or marks it wrong after a buzz; ends the suspense music
   const [answerResolved, setAnswerResolved] = useState(false);
+  // True until someone clicks the game window: before that the browser mutes every game sound
+  const [soundBlocked, setSoundBlocked] = useState(false);
 
   // Suspense music while a buzzed-in player is answering (regular rounds only)
   const someoneBuzzed = !!game && !game.title && !game.is_final_round && (game.buzzed?.length ?? 0) > 0;
   useEffect(() => {
-    if (!someoneBuzzed) setAnswerResolved(false);
+    // A new buzz starts unresolved, even if answers were revealed or X'd before anyone buzzed
+    setAnswerResolved(false);
   }, [someoneBuzzed]);
   useEffect(() => {
     if (someoneBuzzed && !answerResolved) suspenseMusic.start();
@@ -39,12 +41,14 @@ export default function GamePage() {
   }, [someoneBuzzed, answerResolved]);
   useEffect(() => {
     // Browsers only allow sound after the viewer interacts with the page once
+    const stopWatching = suspenseMusic.watchBlocked(setSoundBlocked);
     const unlock = () => suspenseMusic.unlock();
     window.addEventListener("pointerdown", unlock);
     window.addEventListener("keydown", unlock);
     return () => {
       window.removeEventListener("pointerdown", unlock);
       window.removeEventListener("keydown", unlock);
+      stopWatching();
       suspenseMusic.stop();
     };
   }, []);
@@ -284,7 +288,7 @@ export default function GamePage() {
     } else if (game.is_final_round) {
       gameSession = (
         <div className="flex w-full justify-center">
-          <div className="flex w-11/12 flex-col space-y-6 py-20 sm:w-11/12 sm:px-8 md:w-4/6 lg:w-5/6">
+          <div className="flex w-11/12 flex-col space-y-6 py-[5vh] sm:w-11/12 sm:px-8 md:w-4/6 lg:w-5/6">
             <FinalPage game={game} timer={timer} />
           </div>
         </div>
@@ -296,13 +300,10 @@ export default function GamePage() {
         gameSession = <div>Error: Invalid round data</div>;
       } else {
         gameSession = (
-          <div className="flex flex-col space-y-10 px-10 py-20">
-            <Round game={game} />
+          // Sized from the window height so the whole board fits on one screen without scrolling
+          <div className="mx-auto flex min-h-dvh w-full max-w-[1500px] flex-col justify-center gap-[3vh] px-[3vw] py-[3vh]">
+            <Round game={game} compact />
             <QuestionBoard round={currentRoundData} />
-            <div className="flex flex-row justify-around">
-              <TeamName game={game} team={0} />
-              <TeamName game={game} team={1} />
-            </div>
           </div>
         );
       }
@@ -344,6 +345,15 @@ export default function GamePage() {
           <div className="">{gameSession}</div>
         </div>
         <BuzzerPopup buzzed={buzzed} />
+        {soundBlocked ? (
+          <button
+            id="enableSoundButton"
+            className="press fixed bottom-4 left-1/2 z-40 -translate-x-1/2 rounded-full border border-warning-300/60 bg-primary-900/90 px-5 py-2 font-bold text-warning-300 shadow-lg"
+            onClick={() => suspenseMusic.unlock()}
+          >
+            Click anywhere to turn on game sound
+          </button>
+        ) : null}
       </>
     );
   } else {

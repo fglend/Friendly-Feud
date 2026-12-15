@@ -23,12 +23,12 @@ export default function QuestionBoard({ round }: QuestionBoardProps) {
               <div className="tile-face justify-center bg-gradient-to-b from-primary-500 via-primary-700 to-primary-900">
                 {!x.trig && (
                   <div
-                    className="flex min-w-[3.5rem] items-center justify-center rounded-full border-2 border-white/60 bg-gradient-to-b from-primary-700 to-primary-900 px-5 py-1"
+                    className="flex min-w-[3.5rem] items-center justify-center rounded-full border-2 border-white/60 bg-gradient-to-b from-primary-700 to-primary-900 px-5 py-[0.4vh]"
                     style={{ boxShadow: "0 4px 10px rgb(0 0 0 / 0.45), inset 0 1px 0 rgb(255 255 255 / 0.3)" }}
                   >
                     <p
                       id={`answer${index}UnAnswered`}
-                      className="text-4xl font-black text-white"
+                      className="text-[clamp(1.5rem,4.4vh,2.25rem)] font-black leading-none text-white"
                       style={{ textShadow: "0 2px 4px rgb(0 0 0 / 0.6)" }}
                     >
                       {t("number", { count: index + 1 })}
@@ -43,13 +43,16 @@ export default function QuestionBoard({ round }: QuestionBoardProps) {
                   <>
                     <p
                       id={`answer${index}Answered`}
-                      className="min-w-0 grow truncate px-5 text-left text-3xl tracking-wide text-white"
+                      className="min-w-0 grow truncate px-5 text-left text-[clamp(1.25rem,4vh,2rem)] tracking-wide text-white"
                       style={{ textShadow: "0 2px 6px rgb(0 0 0 / 0.55)" }}
                     >
                       {x.ans}
                     </p>
                     <div className="flex h-full min-w-[4.5rem] items-center justify-center bg-gradient-to-b from-warning-300 to-warning-500 px-4">
-                      <p className="text-4xl font-black text-primary-900" id={`answer${index}PointsText`}>
+                      <p
+                        className="text-[clamp(1.5rem,4.4vh,2.25rem)] font-black text-primary-900"
+                        id={`answer${index}PointsText`}
+                      >
                         {t("number", { count: x.pnt })}
                       </p>
                     </div>
